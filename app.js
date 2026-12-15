@@ -28,6 +28,8 @@
   const wishText = document.getElementById("wish-text");
   const viewWishesBtn = document.getElementById("view-wishes-btn");
   const wishCountEl = document.getElementById("wish-count");
+  const toggleGuestFormBtn = document.getElementById("toggle-guest-form-btn");
+  const guestbookCoupon = document.getElementById("guestbook-coupon");
   const guestWishForm = document.getElementById("guest-wish-form");
   const guestNameInput = document.getElementById("guest-name");
   const guestMessageInput = document.getElementById("guest-message");
@@ -77,7 +79,7 @@
   }
 
   function updateLockAndCountdown() {
-    const dateText = cfg.unlockDateDisplay || "19/12/2026";
+    const dateText = cfg.unlockDateDisplay || "16/12/2026";
     const preview = isPreviewMode();
     const remaining = unlockTimestamp - Date.now();
 
@@ -168,7 +170,7 @@
       el.textContent = paperName;
     });
     document.querySelectorAll("[data-unlock-date]").forEach((el) => {
-      el.textContent = cfg.unlockDateDisplay || "19/12/2026";
+      el.textContent = cfg.unlockDateDisplay || "16/12/2026";
     });
 
     const badge = document.getElementById("top-badge-text");
@@ -584,7 +586,7 @@
       void openGiftBtn.offsetWidth;
       openGiftBtn.classList.add("is-shaking");
       setTimeout(() => openGiftBtn.classList.remove("is-shaking"), 450);
-      const dateText = cfg.unlockDateDisplay || "19/12/2026";
+      const dateText = cfg.unlockDateDisplay || "16/12/2026";
       showToast(`🔒 Ấn bản đang niêm phong! Hẹn phát hành vào ngày ${dateText} nhé 🗞️`);
       return;
     }
@@ -617,6 +619,21 @@
     readerWishesSection.classList.add("is-highlighted");
     setTimeout(() => readerWishesSection.classList.remove("is-highlighted"), 1300);
   });
+
+  if (toggleGuestFormBtn && guestbookCoupon) {
+    toggleGuestFormBtn.addEventListener("click", () => {
+      const willOpen = guestbookCoupon.hidden;
+      guestbookCoupon.hidden = !willOpen;
+      toggleGuestFormBtn.setAttribute("aria-expanded", String(willOpen));
+      toggleGuestFormBtn.textContent = willOpen
+        ? "✖️ Đóng khung gửi lời chúc"
+        : "✍️ Viết gì đó gửi đến Hiền";
+      if (willOpen) {
+        guestbookCoupon.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        setTimeout(() => guestNameInput && guestNameInput.focus(), 220);
+      }
+    });
+  }
 
   if (guestWishForm) {
     guestWishForm.addEventListener("submit", async (e) => {
