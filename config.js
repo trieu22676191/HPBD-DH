@@ -11,6 +11,8 @@ window.HPBD_CONFIG = {
   // Thời điểm mở khóa tờ báo (theo giờ Việt Nam +07:00)
   unlockDate: "2026-12-19T00:00:00+07:00",
   unlockDateDisplay: "19/12/2026",
+  // Thêm ?preview=trieu vào cuối URL để chủ sở hữu xem trước nội dung trước ngày mở khóa
+  previewKey: "trieu",
 
   introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO DH",
   introSubtitle:

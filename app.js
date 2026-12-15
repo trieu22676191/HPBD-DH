@@ -48,8 +48,19 @@
   let wasLocked = false;
   const unlockTimestamp = cfg.unlockDate ? Date.parse(cfg.unlockDate) : 0;
 
+  function isPreviewMode() {
+    if (!cfg.previewKey) return false;
+    const params = new URLSearchParams(window.location.search);
+    return params.get("preview") === cfg.previewKey;
+  }
+
   function isUnlocked() {
-    return !unlockTimestamp || Number.isNaN(unlockTimestamp) || Date.now() >= unlockTimestamp;
+    return (
+      isPreviewMode() ||
+      !unlockTimestamp ||
+      Number.isNaN(unlockTimestamp) ||
+      Date.now() >= unlockTimestamp
+    );
   }
 
   function pad2(num) {
@@ -58,9 +69,10 @@
 
   function updateLockAndCountdown() {
     const dateText = cfg.unlockDateDisplay || "19/12/2026";
+    const preview = isPreviewMode();
     const remaining = unlockTimestamp - Date.now();
 
-    if (unlockTimestamp && !Number.isNaN(unlockTimestamp) && remaining > 0) {
+    if (!preview && unlockTimestamp && !Number.isNaN(unlockTimestamp) && remaining > 0) {
       wasLocked = true;
       const totalSeconds = Math.floor(remaining / 1000);
       const days = Math.floor(totalSeconds / 86400);
@@ -92,7 +104,7 @@
     waxSeal.textContent = "❤";
     openCtaPill.textContent = "📰 Mở đọc ấn bản đặc biệt";
     if (introStamp) {
-      introStamp.textContent = "ĐÃ PHÁT HÀNH";
+      introStamp.textContent = preview ? "CHẾ ĐỘ XEM TRƯỚC" : "ĐÃ PHÁT HÀNH";
       introStamp.classList.add("is-open");
     }
 
