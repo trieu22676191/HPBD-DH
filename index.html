@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday DH 🎂</title>
+  <meta name="description" content="Thiệp chúc mừng sinh nhật tương tác dành riêng cho DH." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background particles & fireworks canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating balloons layer -->
+  <div id="balloon-layer" aria-hidden="true"></div>
+
+  <!-- Top controls -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="dot"></span>
+      <span id="top-badge-text">HPBD • DH</span>
+    </div>
+    <div class="top-actions">
+      <button id="music-toggle" class="icon-btn" type="button" aria-label="Bật hoặc tắt nhạc">
+        <span id="music-icon">🔇</span>
+        <span id="music-label">Nhạc nền</span>
+      </button>
+      <button id="firework-btn" class="icon-btn" type="button" aria-label="Bắn pháo hoa">
+        <span>🎆</span>
+        <span>Pháo hoa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Stage 1: Gift Envelope Intro -->
+  <main id="intro-stage" class="stage stage--active">
+    <div class="intro-card glass-panel">
+      <p class="eyebrow">Thư mời đặc biệt</p>
+      <h1 class="intro-title">Gửi <span data-recipient>DH</span> ✨</h1>
+      <p class="intro-subtitle" id="intro-subtitle">
+        Có một bất ngờ nhỏ đang chờ bạn mở ra trong ngày đặc biệt này.
+      </p>
+
+      <button id="open-gift-btn" class="envelope-btn" type="button" aria-label="Mở thiệp sinh nhật">
+        <span class="envelope">
+          <span class="envelope-flap"></span>
+          <span class="envelope-letter">
+            <span>🎂</span>
+            <small>HPBD</small>
+          </span>
+          <span class="envelope-body"></span>
+          <span class="wax-seal">❤</span>
+        </span>
+        <span class="cta-pill">Chạm để mở quà 🎁</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Stage 2: Main Celebration -->
+  <main id="celebration-stage" class="stage" hidden>
+    <!-- Hero & Interactive Cake -->
+    <section class="hero-section glass-panel">
+      <div class="hero-header">
+        <p class="eyebrow" id="celebration-date-label">Chúc mừng sinh nhật</p>
+        <h1 class="hero-title">
+          Happy Birthday, <span class="gradient-text" data-recipient>DH</span>!
+        </h1>
+        <p class="hero-lead" id="hero-lead">
+          Chúc tuổi mới thật rực rỡ, bình an và luôn tràn đầy niềm vui.
+        </p>
+      </div>
+
+      <div class="cake-arena">
+        <div class="cake-wrapper" id="cake-wrapper" title="Bấm vào nến hoặc nút bên dưới để thổi nến">
+          <div class="candles" id="candles-container" aria-label="Nến sinh nhật"></div>
+          <div class="cake-top-icing"></div>
+          <div class="cake-tier cake-tier--top">
+            <div class="cake-drips"></div>
+          </div>
+          <div class="cake-tier cake-tier--bottom">
+            <div class="cake-sprinkles"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <p class="cake-hint" id="cake-hint">
+          Nhắm mắt lại, ước một điều thật đẹp rồi bấm thổi nến nhé!
+        </p>
+
+        <div class="cake-controls">
+          <button id="blow-candles-btn" class="primary-btn" type="button">
+            🌬️ Thổi nến &amp; Ước nguyện
+          </button>
+          <button id="relight-btn" class="secondary-btn" type="button" hidden>
+            🕯️ Thắp nến lại
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Letter & Interactive Wishes -->
+    <section class="content-grid">
+      <article class="glass-panel letter-panel">
+        <div class="panel-head">
+          <h2>💌 Đôi lời gửi <span data-recipient>DH</span></h2>
+          <button id="replay-typing-btn" class="mini-btn" type="button">Đọc lại</button>
+        </div>
+        <div id="letter-body" class="letter-body" aria-live="polite"></div>
+        <p class="letter-signature" id="letter-signature"></p>
+      </article>
+
+      <aside class="glass-panel interactive-panel">
+        <h2>✨ Hộp quà lời chúc</h2>
+        <p class="panel-desc">Bấm để rút ngẫu nhiên một lời chúc may mắn cho tuổi mới:</p>
+
+        <div class="wish-box" id="wish-box">
+          <span class="wish-emoji" id="wish-emoji">🌟</span>
+          <p class="wish-text" id="wish-text">Bấm nút bên dưới để nhận thông điệp đầu tiên nhé!</p>
+        </div>
+
+        <div class="interactive-actions">
+          <button id="draw-wish-btn" class="primary-btn full-width" type="button">
+            🎲 Rút lời chúc mới
+          </button>
+          <button id="send-love-btn" class="secondary-btn full-width" type="button">
+            ❤️ Thả tim chúc mừng (<span id="love-count">0</span>)
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Memories / Milestones Section -->
+    <section class="glass-panel memories-panel">
+      <div class="panel-head">
+        <h2>📸 Khoảnh khắc &amp; Điều mong ước</h2>
+        <span class="subtle-note">Tùy chỉnh trong config.js</span>
+      </div>
+      <div id="memories-grid" class="memories-grid"></div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Made with ❤️ for <span data-recipient>DH</span> • <button id="back-to-intro-btn" class="link-btn" type="button">Xem lại màn mở quà</button></p>
+    </footer>
+  </main>
+
+  <!-- Toast for popped balloons & secret wish -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
