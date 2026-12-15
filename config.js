@@ -1,61 +1,68 @@
 /**
- * Tùy chỉnh toàn bộ nội dung trang chúc mừng sinh nhật tại đây.
+ * Tùy chỉnh toàn bộ nội dung tờ báo chúc mừng sinh nhật tại đây.
  * Sau khi chỉnh sửa, commit & push lên GitHub để cập nhật trang GitHub Pages.
  */
 window.HPBD_CONFIG = {
   recipientName: "DH",
-  topBadge: "HPBD • DH",
-  dateLabel: "19/12/2026 • Chúc mừng sinh nhật",
-  // Thời điểm mở khóa thiệp (theo giờ Việt Nam +07:00)
+  newspaperName: "NHẬT BÁO SINH NHẬT",
+  issueNumber: "SỐ ĐẶC BIỆT • NO. 01",
+  topBadge: "ẤN BẢN ĐỘC QUYỀN • DH",
+  dateLabel: "THỨ BẢY, 19/12/2026",
+  // Thời điểm mở khóa tờ báo (theo giờ Việt Nam +07:00)
   unlockDate: "2026-12-19T00:00:00+07:00",
   unlockDateDisplay: "19/12/2026",
-  introSubtitle: "Có một món quà nhỏ đầy bất ngờ đang chờ DH mở ra vào ngày đặc biệt ✨",
+
+  introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO DH",
+  introSubtitle:
+    "Số báo kỷ niệm đặc biệt đang được niêm phong tại tòa soạn và sẽ chính thức phát hành đúng ngày 19/12/2026.",
+
+  heroHeadline: "CHÚC MỪNG SINH NHẬT DH — TUỔI MỚI RỰC RỠ & BÌNH AN!",
   heroLead:
-    "Chúc DH bước sang tuổi mới thật nhiều sức khỏe, bình an, luôn mỉm cười và chạm tới mọi điều mình mơ ước.",
+    "Ấn phẩm ghi nhận khoảnh khắc bước sang tuổi mới thật nhiều sức khỏe, niềm vui, công việc hanh thông và chạm tới mọi điều mơ ước.",
 
   // Số lượng nến trên bánh kem (khuyên dùng 3 - 7 cây cho cân đối)
   candleCount: 5,
 
-  // Nội dung bức thư (mỗi phần tử là một đoạn văn)
+  // Nội dung bài viết trang nhất (mỗi phần tử là một đoạn văn)
   letterParagraphs: [
-    "Chúc mừng sinh nhật DH! 🎉",
-    "Thêm một tuổi mới, chúc bạn luôn giữ được sự nhiệt huyết, tinh thần tích cực và những niềm vui giản dị mỗi ngày.",
-    "Mong mọi dự định sắp tới của DH đều thuận lợi, công việc suôn sẻ, xung quanh luôn có gia đình và những người bạn thật lòng yêu quý.",
-    "Hôm nay hãy tự thưởng cho mình thật nhiều niềm vui và một điều ước thật đẹp khi thổi nến nhé!"
+    "Gửi DH — nhân vật chính của số báo đặc biệt hôm nay! 🎉",
+    "Thêm một tuổi mới, chúc bạn luôn giữ vững ngọn lửa nhiệt huyết, tinh thần lạc quan và tìm thấy thật nhiều niềm vui giản dị trong từng ngày trôi qua.",
+    "Mong rằng mọi dự định sắp tới của DH đều thuận buồm xuôi gió, công việc suôn sẻ, sức khỏe dồi dào và xung quanh luôn có những người thật lòng yêu thương, đồng hành.",
+    "Đừng quên nhắm mắt lại, thổi nến trên trang nhất và gửi gắm một điều ước thật đẹp cho hành trình phía trước nhé!"
   ],
-  signature: "Thân mến,\nFrom Triệu ✨",
+  signature: "Thân mến,\nBan Biên Tập • From Triệu",
 
-  // Các lời chúc ngẫu nhiên khi bấm nút "Rút lời chúc mới" hoặc làm nổ bóng bay
+  // Chuyên mục "Quẻ vui đầu ngày"
   randomWishes: [
-    { emoji: "🌈", text: "Tuổi mới rực rỡ sắc màu, ngày nào cũng có lý do để mỉm cười!" },
-    { emoji: "🚀", text: "Mọi kế hoạch và mục tiêu của DH đều cất cánh thuận lợi!" },
-    { emoji: "🍀", text: "May mắn gõ cửa, bình an ở lại, buồn phiền bay xa!" },
-    { emoji: "💎", text: "Sức khỏe dồi dào, tinh thần luôn tràn đầy năng lượng tích cực!" },
-    { emoji: "🎁", text: "Gặp đúng người, đúng thời điểm và nhận thật nhiều điều bất ngờ tốt đẹp!" },
-    { emoji: "☕", text: "Những ngày bận rộn vẫn luôn có những khoảng lặng thật chill và ấm áp!" }
+    { emoji: "☀️", text: "Dự báo tuổi mới: Nắng đẹp quanh năm, ngày nào cũng có lý do để mỉm cười!" },
+    { emoji: "🚀", text: "Tin nóng: Mọi kế hoạch và mục tiêu của DH đều đang tăng tốc thuận lợi!" },
+    { emoji: "🍀", text: "Chỉ số may mắn đạt 100%: Bình an ở lại, muộn phiền tự động rời trang!" },
+    { emoji: "💼", text: "Sự nghiệp thăng hoa, ý tưởng dồi dào, làm đâu thắng đó!" },
+    { emoji: "🎁", text: "Gặp đúng người, đúng thời điểm và nhận thật nhiều niềm vui bất ngờ!" },
+    { emoji: "☕", text: "Giữa những ngày bận rộn vẫn luôn có những khoảng lặng thật chill và ấm áp!" }
   ],
 
-  // 3 thẻ kỷ niệm / lời nhắn (có thể thêm thuộc tính image: "images/photo1.jpg" nếu muốn chèn ảnh thật)
+  // 3 bài viết / thẻ kỷ niệm (có thể thêm thuộc tính image: "images/photo1.jpg" nếu muốn chèn ảnh thật)
   memories: [
     {
-      tag: "Tuổi mới",
-      title: "Rực rỡ & Tỏa sáng",
-      description: "Luôn tự tin là chính mình và tận hưởng từng khoảnh khắc đáng nhớ.",
-      accent: "#ff6b9d",
+      tag: "CHUYÊN MỤC • TUỔI MỚI",
+      title: "Rực Rỡ & Tự Tin Tỏa Sáng",
+      description: "Luôn vững vàng là chính mình và tận hưởng trọn vẹn từng khoảnh khắc đáng nhớ.",
+      accent: "#9b2226",
       emoji: "✨"
     },
     {
-      tag: "Hành trình",
-      title: "Vững vàng tiến bước",
-      description: "Mỗi thử thách đều trở thành bước đệm cho những thành công mới.",
-      accent: "#ffd166",
-      emoji: "🌟"
+      tag: "CHUYÊN MỤC • HÀNH TRÌNH",
+      title: "Bước Tiến Vững Chắc",
+      description: "Mỗi thử thách đi qua đều trở thành cột mốc đáng tự hào cho hành trình mới.",
+      accent: "#b47b2b",
+      emoji: "🗞️"
     },
     {
-      tag: "Hạnh phúc",
-      title: "Bình an mỗi ngày",
-      description: "Bao quanh bởi tiếng cười, sự ấm áp và những người thương yêu.",
-      accent: "#64dfdf",
+      tag: "CHUYÊN MỤC • ĐỜI SỐNG",
+      title: "Bình An Trong Từng Ngày",
+      description: "Bao quanh bởi tiếng cười, những tách cà phê ngon và những người bạn chân thành.",
+      accent: "#2b5876",
       emoji: "🎈"
     }
   ]

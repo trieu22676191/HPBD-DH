@@ -7,6 +7,7 @@
   const openGiftBtn = document.getElementById("open-gift-btn");
   const waxSeal = document.getElementById("wax-seal");
   const openCtaPill = document.getElementById("open-cta-pill");
+  const introStamp = document.getElementById("intro-stamp");
   const countdownPanel = document.getElementById("countdown-panel");
   const countdownLabel = document.getElementById("countdown-label");
   const cdDays = document.getElementById("cd-days");
@@ -68,7 +69,7 @@
       const seconds = totalSeconds % 60;
 
       countdownPanel.hidden = false;
-      countdownLabel.textContent = `⏳ Thiệp sẽ mở khóa vào ${dateText}:`;
+      countdownLabel.textContent = `⏳ Ấn bản phát hành lúc 00:00 ngày ${dateText}:`;
       cdDays.textContent = pad2(days);
       cdHours.textContent = pad2(hours);
       cdMinutes.textContent = pad2(minutes);
@@ -77,7 +78,11 @@
       openGiftBtn.classList.add("is-locked");
       openGiftBtn.setAttribute("aria-disabled", "true");
       waxSeal.textContent = "🔒";
-      openCtaPill.textContent = `🔒 Mở khóa ngày ${dateText}`;
+      openCtaPill.textContent = `🔒 Niêm phong đến ${dateText}`;
+      if (introStamp) {
+        introStamp.textContent = "ẤN BẢN NIÊM PHONG";
+        introStamp.classList.remove("is-open");
+      }
       return;
     }
 
@@ -85,7 +90,11 @@
     openGiftBtn.classList.remove("is-locked");
     openGiftBtn.removeAttribute("aria-disabled");
     waxSeal.textContent = "❤";
-    openCtaPill.textContent = "Chạm để mở quà 🎁";
+    openCtaPill.textContent = "📰 Mở đọc ấn bản đặc biệt";
+    if (introStamp) {
+      introStamp.textContent = "ĐÃ PHÁT HÀNH";
+      introStamp.classList.add("is-open");
+    }
 
     if (countdownInterval) {
       clearInterval(countdownInterval);
@@ -94,7 +103,7 @@
     if (wasLocked) {
       wasLocked = false;
       launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 60);
-      showToast(`🎉 Đã đến ngày ${dateText}! Bạn có thể mở thiệp ngay bây giờ!`);
+      showToast(`🗞️ Đã đến ngày ${dateText}! Ấn bản đặc biệt đã chính thức phát hành!`);
     }
   }
 
@@ -108,16 +117,33 @@
   // Apply config content
   function applyConfig() {
     const name = cfg.recipientName || "DH";
-    document.title = `Happy Birthday ${name} 🎂`;
+    const paperName = cfg.newspaperName || "NHẬT BÁO SINH NHẬT";
+    document.title = `${paperName} • ${name} 🗞️`;
+
     document.querySelectorAll("[data-recipient]").forEach((el) => {
       el.textContent = name;
     });
+    document.querySelectorAll("[data-newspaper-name]").forEach((el) => {
+      el.textContent = paperName;
+    });
+    document.querySelectorAll("[data-unlock-date]").forEach((el) => {
+      el.textContent = cfg.unlockDateDisplay || "19/12/2026";
+    });
+
     const badge = document.getElementById("top-badge-text");
     if (badge && cfg.topBadge) badge.textContent = cfg.topBadge;
+    const issueLabel = document.getElementById("issue-label");
+    if (issueLabel && cfg.issueNumber) issueLabel.textContent = cfg.issueNumber;
+    const introIssue = document.getElementById("intro-issue-label");
+    if (introIssue && cfg.issueNumber) introIssue.textContent = cfg.issueNumber;
     const dateLabel = document.getElementById("celebration-date-label");
     if (dateLabel && cfg.dateLabel) dateLabel.textContent = cfg.dateLabel;
+    const introHeadline = document.getElementById("intro-headline");
+    if (introHeadline && cfg.introHeadline) introHeadline.textContent = cfg.introHeadline;
     const introSub = document.getElementById("intro-subtitle");
     if (introSub && cfg.introSubtitle) introSub.textContent = cfg.introSubtitle;
+    const heroHeadline = document.getElementById("hero-headline");
+    if (heroHeadline && cfg.heroHeadline) heroHeadline.textContent = cfg.heroHeadline;
     const heroLead = document.getElementById("hero-lead");
     if (heroLead && cfg.heroLead) heroLead.textContent = cfg.heroLead;
     if (letterSignature && cfg.signature) letterSignature.textContent = cfg.signature;
@@ -149,7 +175,7 @@
     if (candlesOut) return;
     candlesOut = true;
     candlesContainer.querySelectorAll(".candle").forEach((c) => c.classList.add("is-out"));
-    cakeHint.textContent = "Điều ước đã được gửi lên bầu trời ✨ Chúc mừng sinh nhật!";
+    cakeHint.textContent = "Điều ước đã được ghi nhận tại tòa soạn ✨ Chúc mừng sinh nhật!";
     blowCandlesBtn.hidden = true;
     relightBtn.hidden = false;
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 80);
@@ -179,7 +205,7 @@
       for (let i = 0; i < text.length; i += 1) {
         if (typingToken !== currentToken) return;
         p.textContent += text[i];
-        await new Promise((resolve) => setTimeout(resolve, 18));
+        await new Promise((resolve) => setTimeout(resolve, 16));
       }
     }
   }
@@ -190,9 +216,9 @@
     if (!wishes.length) return;
     wishIndex = (wishIndex + 1) % wishes.length;
     const item = wishes[wishIndex];
-    wishEmoji.textContent = item.emoji || "✨";
+    wishEmoji.textContent = item.emoji || "🗞️";
     wishText.textContent = item.text;
-    launchBurst(window.innerWidth * 0.68, window.innerHeight * 0.55, 28);
+    launchBurst(window.innerWidth * 0.35, window.innerHeight * 0.65, 28);
   }
 
   // Render memory cards
@@ -217,7 +243,7 @@
         const iconBox = document.createElement("div");
         iconBox.className = "memory-icon-box";
         iconBox.setAttribute("aria-hidden", "true");
-        iconBox.textContent = item.emoji || "🎉";
+        iconBox.textContent = item.emoji || "🗞️";
         card.appendChild(iconBox);
       }
 
@@ -242,18 +268,18 @@
     loveCountEl.textContent = String(loveCount);
     const heart = document.createElement("span");
     heart.className = "floating-heart";
-    heart.textContent = ["❤️", "💖", "💛", "🎉", "✨"][loveCount % 5];
+    heart.textContent = ["❤️", "🗞️", "💛", "🎉", "✨"][loveCount % 5];
     heart.style.left = `${15 + Math.random() * 70}%`;
     document.body.appendChild(heart);
     setTimeout(() => heart.remove(), 1650);
   }
 
-  // Balloons
+  // Balloons in warm vintage newspaper palette
   const balloonColors = [
-    "linear-gradient(145deg, #ff85b3, #e64980)",
-    "linear-gradient(145deg, #ffe066, #f59f00)",
-    "linear-gradient(145deg, #64dfdf, #2ec4b6)",
-    "linear-gradient(145deg, #b197fc, #7950f2)"
+    "linear-gradient(145deg, #c1494d, #8a1c20)",
+    "linear-gradient(145deg, #d8a24a, #a66f1d)",
+    "linear-gradient(145deg, #537a8c, #2f5162)",
+    "linear-gradient(145deg, #d98268, #ab543b)"
   ];
 
   function spawnBalloon() {
@@ -285,10 +311,10 @@
   function startBalloons() {
     if (balloonInterval) return;
     spawnBalloon();
-    balloonInterval = setInterval(spawnBalloon, 1900);
+    balloonInterval = setInterval(spawnBalloon, 2100);
   }
 
-  // Synthesized Happy Birthday Melody using Web Audio API (works offline without external audio files)
+  // Synthesized Happy Birthday Melody using Web Audio API
   const melody = [
     [392.0, 0.32], [392.0, 0.22], [440.0, 0.5], [392.0, 0.5], [523.25, 0.5], [493.88, 0.9],
     [392.0, 0.32], [392.0, 0.22], [440.0, 0.5], [392.0, 0.5], [587.33, 0.5], [523.25, 0.9],
@@ -346,15 +372,9 @@
     musicToggle.classList.remove("is-active");
   }
 
-  // Canvas fireworks & stars
-  const stars = Array.from({ length: 65 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    r: 0.6 + Math.random() * 1.6,
-    phase: Math.random() * Math.PI * 2
-  }));
+  // Editorial confetti bursts (transparent canvas over newsprint)
   const particles = [];
-  const palette = ["#ff6b9d", "#ffd166", "#64dfdf", "#b197fc", "#ffffff", "#ff9f1c"];
+  const palette = ["#9b2226", "#b47b2b", "#2b5876", "#1e1b18", "#d98268", "#e9c46a"];
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -371,32 +391,26 @@
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 1.2,
         alpha: 1,
-        decay: 0.014 + Math.random() * 0.012,
-        size: 2 + Math.random() * 2.8,
+        decay: 0.015 + Math.random() * 0.012,
+        w: 4 + Math.random() * 5,
+        h: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI,
+        vRot: (Math.random() - 0.5) * 0.2,
         color: palette[Math.floor(Math.random() * palette.length)]
       });
     }
   }
 
-  function renderCanvas(time) {
+  function renderCanvas() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Twinkling stars
-    stars.forEach((s) => {
-      const opacity = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.002 + s.phase));
-      ctx.fillStyle = `rgba(255, 255, 255, ${opacity.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Firework particles
     for (let i = particles.length - 1; i >= 0; i -= 1) {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.06;
+      p.vy += 0.08;
       p.vx *= 0.985;
+      p.rot += p.vRot;
       p.alpha -= p.decay;
 
       if (p.alpha <= 0) {
@@ -404,13 +418,14 @@
         continue;
       }
 
+      ctx.save();
       ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
       ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
 
     requestAnimationFrame(renderCanvas);
   }
@@ -423,7 +438,7 @@
       openGiftBtn.classList.add("is-shaking");
       setTimeout(() => openGiftBtn.classList.remove("is-shaking"), 450);
       const dateText = cfg.unlockDateDisplay || "19/12/2026";
-      showToast(`🔒 Thiệp đang khóa! Hẹn mở vào ngày ${dateText} nhé ✨`);
+      showToast(`🔒 Ấn bản đang niêm phong! Hẹn phát hành vào ngày ${dateText} nhé 🗞️`);
       return;
     }
 
