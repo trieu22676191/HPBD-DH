@@ -57,7 +57,7 @@ window.HPBD_CONFIG = {
       title: "Rực Rỡ & Tự Tin Tỏa Sáng",
       description: "Luôn vững vàng là chính mình và tận hưởng trọn vẹn từng khoảnh khắc đáng nhớ.",
       accent: "#9b2226",
-      image: "img/imag1.png"
+      image: "img/image1.png"
     },
     {
       tag: "CHUYÊN MỤC • HÀNH TRÌNH",
