@@ -7,12 +7,12 @@ window.HPBD_CONFIG = {
   newspaperName: "NHẬT BÁO SINH NHẬT",
   issueNumber: "SỐ ĐẶC BIỆT • NO. 01",
   topBadge: "HAPPY BIRTHDAY • Diệu Hiền",
-  dateLabel: "THỨ TƯ, 16/12/2026",
+  dateLabel: "THỨ BẢY, 19/12/2026",
   // Đặt true để niêm phong & đếm ngược tới unlockDate; đặt false để mở khóa xem trước tự do
   lockEnabled: true,
   // Thời điểm mở khóa tờ báo (theo giờ Việt Nam +07:00)
-  unlockDate: "2026-12-15T23:45:00+07:00",
-  unlockDateDisplay: "23:45 (15/12/2026)",
+  unlockDate: "2026-12-19T00:00:00+07:00",
+  unlockDateDisplay: "19/12/2026",
   // Thêm ?preview=trieu vào cuối URL để chủ sở hữu xem trước nội dung trước ngày mở khóa
   previewKey: "trieu",
   // (Tùy chọn) Dán URL Google Apps Script / API JSON nếu muốn đồng bộ lời chúc giữa nhiều thiết bị
@@ -22,7 +22,7 @@ window.HPBD_CONFIG = {
 
   introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO Diệu Hiền",
   introSubtitle:
-    "Số báo kỷ niệm đặc biệt đang được niêm phong tại tòa soạn và sẽ chính thức phát hành đúng ngày 16/12/2026.",
+    "Số báo kỷ niệm đặc biệt đang được niêm phong tại tòa soạn và sẽ chính thức phát hành đúng ngày 19/12/2026.",
 
   heroHeadline: "CHÚC MỪNG SINH NHẬT Diệu Hiền — TUỔI MỚI RỰC RỠ & BÌNH AN!",
   heroLead:

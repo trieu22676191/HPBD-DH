@@ -49,10 +49,6 @@
   const memoryModalPrev = document.getElementById("memory-modal-prev");
   const memoryModalNext = document.getElementById("memory-modal-next");
   const memoryModalCounter = document.getElementById("memory-modal-counter");
-  const fireworkBtn = document.getElementById("firework-btn");
-  const musicToggle = document.getElementById("music-toggle");
-  const musicIcon = document.getElementById("music-icon");
-  const musicLabel = document.getElementById("music-label");
   const balloonLayer = document.getElementById("balloon-layer");
   const toastEl = document.getElementById("toast");
   const canvas = document.getElementById("fx-canvas");
@@ -63,6 +59,7 @@
   let candlesOut = false;
   let typingToken = 0;
   let balloonInterval = null;
+  let confettiInterval = null;
   let toastTimeout = null;
   let countdownInterval = null;
   let wasLocked = false;
@@ -91,7 +88,7 @@
   }
 
   function updateLockAndCountdown() {
-    const dateText = cfg.unlockDateDisplay || "16/12/2026";
+    const dateText = cfg.unlockDateDisplay || "19/12/2026";
     const preview = isPreviewMode();
     const remaining = unlockTimestamp - Date.now();
 
@@ -183,7 +180,7 @@
       el.textContent = paperName;
     });
     document.querySelectorAll("[data-unlock-date]").forEach((el) => {
-      el.textContent = cfg.unlockDateDisplay || "16/12/2026";
+      el.textContent = cfg.unlockDateDisplay || "19/12/2026";
     });
 
     const badge = document.getElementById("top-badge-text");
@@ -565,22 +562,31 @@
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
     if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    if (isPlayingMusic) return;
 
-    isPlayingMusic = true;
-    musicIcon.textContent = "🔊";
-    musicLabel.textContent = "Đang phát";
-    musicToggle.classList.add("is-active");
-    playNextNote();
+    const beginIfRunning = () => {
+      if (audioCtx.state === "running" && !isPlayingMusic) {
+        isPlayingMusic = true;
+        playNextNote();
+      }
+    };
+
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().then(beginIfRunning).catch(() => {});
+    } else {
+      beginIfRunning();
+    }
   }
 
-  function stopMusic() {
-    isPlayingMusic = false;
-    clearTimeout(melodyTimer);
-    musicIcon.textContent = "🔇";
-    musicLabel.textContent = "Nhạc nền";
-    musicToggle.classList.remove("is-active");
+  function fireCelebrationConfetti() {
+    if (document.hidden || celebrationStage.hidden) return;
+    const x = window.innerWidth * (0.2 + Math.random() * 0.6);
+    const y = window.innerHeight * (0.18 + Math.random() * 0.32);
+    launchBurst(x, y, 64);
+  }
+
+  function startAutoConfetti() {
+    if (confettiInterval) return;
+    confettiInterval = setInterval(fireCelebrationConfetti, 15000);
   }
 
   // Editorial confetti bursts (transparent canvas over newsprint)
@@ -664,6 +670,7 @@
     celebrationStage.hidden = false;
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.36, 75);
     startMusic();
+    startAutoConfetti();
     startBalloons();
     playLetterTyping();
   });
@@ -761,15 +768,8 @@
     });
   }
 
-  fireworkBtn.addEventListener("click", () => {
-    const x = window.innerWidth * (0.2 + Math.random() * 0.6);
-    const y = window.innerHeight * (0.2 + Math.random() * 0.35);
-    launchBurst(x, y, 64);
-  });
-
-  musicToggle.addEventListener("click", () => {
-    if (isPlayingMusic) stopMusic();
-    else startMusic();
+  ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+    document.addEventListener(evt, startMusic, { passive: true });
   });
 
   if (memoryModalClose) memoryModalClose.addEventListener("click", closeMemoryModal);
@@ -789,6 +789,8 @@
   // Init
   applyConfig();
   startCountdown();
+  startMusic();
+  startAutoConfetti();
   buildCandles();
   renderMemories();
   renderReaderWishes();
