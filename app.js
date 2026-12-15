@@ -157,7 +157,7 @@
 
   // Apply config content
   function applyConfig() {
-    const name = cfg.recipientName || "Diệu Hiện";
+    const name = cfg.recipientName || "Diệu Hiền";
     const paperName = cfg.newspaperName || "NHẬT BÁO SINH NHẬT";
     document.title = `${paperName} • ${name} 🗞️`;
 
@@ -222,7 +222,7 @@
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 80);
     launchBurst(window.innerWidth * 0.25, window.innerHeight * 0.3, 45);
     launchBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 45);
-    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "Diệu Hiện") + " thành hiện thực!");
+    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "Diệu Hiền") + " thành Hiền thực!");
   }
 
   function relightCandles() {
@@ -248,7 +248,7 @@
         p.textContent += text[i];
         await new Promise((resolve) => setTimeout(resolve, 16));
       }
-      renderWithRecipient(p, text, cfg.recipientName || "Diệu Hiện");
+      renderWithRecipient(p, text, cfg.recipientName || "Diệu Hiền");
     }
   }
 
