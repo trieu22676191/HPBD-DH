@@ -179,7 +179,94 @@ body {
 .intro-subtitle {
   color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 34px;
+  margin-bottom: 24px;
+}
+
+.countdown-panel {
+  margin-bottom: 26px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: rgba(11, 13, 34, 0.56);
+  border: 1px solid rgba(255, 209, 102, 0.28);
+}
+
+.countdown-panel[hidden] {
+  display: none;
+}
+
+.countdown-label {
+  font-size: 0.88rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-item {
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.countdown-num {
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.countdown-unit {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.envelope-btn.is-locked {
+  cursor: not-allowed;
+}
+
+.envelope-btn.is-locked .envelope {
+  filter: grayscale(0.35) brightness(0.84);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.envelope-btn.is-locked:hover .envelope {
+  transform: none;
+}
+
+.envelope-btn.is-locked:hover .envelope-flap {
+  transform: none;
+}
+
+.envelope-btn.is-locked:hover .envelope-letter {
+  transform: translateX(-50%);
+}
+
+.envelope-btn.is-locked .wax-seal {
+  background: radial-gradient(circle at 30% 30%, #d8d9f0, #7c82a8);
+  color: #161830;
+}
+
+.envelope-btn.is-locked .cta-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.envelope-btn.is-shaking .envelope {
+  animation: lockShake 0.42s ease;
 }
 
 .envelope-btn {
@@ -795,6 +882,24 @@ body {
   100% {
     opacity: 0;
     transform: translateY(-220px) scale(1.45);
+  }
+}
+
+@keyframes lockShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(7px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(1deg);
   }
 }
 

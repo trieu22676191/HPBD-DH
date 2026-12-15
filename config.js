@@ -5,8 +5,11 @@
 window.HPBD_CONFIG = {
   recipientName: "DH",
   topBadge: "HPBD • DH",
-  dateLabel: "Chúc mừng sinh nhật",
-  introSubtitle: "Có một món quà nhỏ đầy bất ngờ đang chờ DH mở ra hôm nay ✨",
+  dateLabel: "19/12/2026 • Chúc mừng sinh nhật",
+  // Thời điểm mở khóa thiệp (theo giờ Việt Nam +07:00)
+  unlockDate: "2026-12-19T00:00:00+07:00",
+  unlockDateDisplay: "19/12/2026",
+  introSubtitle: "Có một món quà nhỏ đầy bất ngờ đang chờ DH mở ra vào ngày đặc biệt ✨",
   heroLead:
     "Chúc DH bước sang tuổi mới thật nhiều sức khỏe, bình an, luôn mỉm cười và chạm tới mọi điều mình mơ ước.",
 

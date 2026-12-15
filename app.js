@@ -5,6 +5,14 @@
   const introStage = document.getElementById("intro-stage");
   const celebrationStage = document.getElementById("celebration-stage");
   const openGiftBtn = document.getElementById("open-gift-btn");
+  const waxSeal = document.getElementById("wax-seal");
+  const openCtaPill = document.getElementById("open-cta-pill");
+  const countdownPanel = document.getElementById("countdown-panel");
+  const countdownLabel = document.getElementById("countdown-label");
+  const cdDays = document.getElementById("cd-days");
+  const cdHours = document.getElementById("cd-hours");
+  const cdMinutes = document.getElementById("cd-minutes");
+  const cdSeconds = document.getElementById("cd-seconds");
   const backToIntroBtn = document.getElementById("back-to-intro-btn");
   const candlesContainer = document.getElementById("candles-container");
   const cakeWrapper = document.getElementById("cake-wrapper");
@@ -35,6 +43,67 @@
   let typingToken = 0;
   let balloonInterval = null;
   let toastTimeout = null;
+  let countdownInterval = null;
+  let wasLocked = false;
+  const unlockTimestamp = cfg.unlockDate ? Date.parse(cfg.unlockDate) : 0;
+
+  function isUnlocked() {
+    return !unlockTimestamp || Number.isNaN(unlockTimestamp) || Date.now() >= unlockTimestamp;
+  }
+
+  function pad2(num) {
+    return String(Math.max(0, num)).padStart(2, "0");
+  }
+
+  function updateLockAndCountdown() {
+    const dateText = cfg.unlockDateDisplay || "19/12/2026";
+    const remaining = unlockTimestamp - Date.now();
+
+    if (unlockTimestamp && !Number.isNaN(unlockTimestamp) && remaining > 0) {
+      wasLocked = true;
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownPanel.hidden = false;
+      countdownLabel.textContent = `⏳ Thiệp sẽ mở khóa vào ${dateText}:`;
+      cdDays.textContent = pad2(days);
+      cdHours.textContent = pad2(hours);
+      cdMinutes.textContent = pad2(minutes);
+      cdSeconds.textContent = pad2(seconds);
+
+      openGiftBtn.classList.add("is-locked");
+      openGiftBtn.setAttribute("aria-disabled", "true");
+      waxSeal.textContent = "🔒";
+      openCtaPill.textContent = `🔒 Mở khóa ngày ${dateText}`;
+      return;
+    }
+
+    countdownPanel.hidden = true;
+    openGiftBtn.classList.remove("is-locked");
+    openGiftBtn.removeAttribute("aria-disabled");
+    waxSeal.textContent = "❤";
+    openCtaPill.textContent = "Chạm để mở quà 🎁";
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+    if (wasLocked) {
+      wasLocked = false;
+      launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 60);
+      showToast(`🎉 Đã đến ngày ${dateText}! Bạn có thể mở thiệp ngay bây giờ!`);
+    }
+  }
+
+  function startCountdown() {
+    updateLockAndCountdown();
+    if (!isUnlocked() && !countdownInterval) {
+      countdownInterval = setInterval(updateLockAndCountdown, 1000);
+    }
+  }
 
   // Apply config content
   function applyConfig() {
@@ -348,6 +417,16 @@
 
   // Stage transitions & event listeners
   openGiftBtn.addEventListener("click", () => {
+    if (!isUnlocked()) {
+      openGiftBtn.classList.remove("is-shaking");
+      void openGiftBtn.offsetWidth;
+      openGiftBtn.classList.add("is-shaking");
+      setTimeout(() => openGiftBtn.classList.remove("is-shaking"), 450);
+      const dateText = cfg.unlockDateDisplay || "19/12/2026";
+      showToast(`🔒 Thiệp đang khóa! Hẹn mở vào ngày ${dateText} nhé ✨`);
+      return;
+    }
+
     introStage.hidden = true;
     celebrationStage.hidden = false;
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.36, 75);
@@ -386,6 +465,7 @@
 
   // Init
   applyConfig();
+  startCountdown();
   buildCandles();
   renderMemories();
   resizeCanvas();

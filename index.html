@@ -44,8 +44,32 @@
       <p class="eyebrow">Thư mời đặc biệt</p>
       <h1 class="intro-title">Gửi <span data-recipient>DH</span> ✨</h1>
       <p class="intro-subtitle" id="intro-subtitle">
-        Có một bất ngờ nhỏ đang chờ bạn mở ra trong ngày đặc biệt này.
+        Có một món quà nhỏ đầy bất ngờ đang chờ bạn mở ra vào ngày đặc biệt.
       </p>
+
+      <div id="countdown-panel" class="countdown-panel" hidden>
+        <p class="countdown-label" id="countdown-label">
+          ⏳ Thiệp sẽ mở khóa vào 19/12/2026:
+        </p>
+        <div class="countdown-grid" aria-live="off">
+          <div class="countdown-item">
+            <span id="cd-days" class="countdown-num">00</span>
+            <span class="countdown-unit">Ngày</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-hours" class="countdown-num">00</span>
+            <span class="countdown-unit">Giờ</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-minutes" class="countdown-num">00</span>
+            <span class="countdown-unit">Phút</span>
+          </div>
+          <div class="countdown-item">
+            <span id="cd-seconds" class="countdown-num">00</span>
+            <span class="countdown-unit">Giây</span>
+          </div>
+        </div>
+      </div>
 
       <button id="open-gift-btn" class="envelope-btn" type="button" aria-label="Mở thiệp sinh nhật">
         <span class="envelope">
@@ -55,9 +79,9 @@
             <small>HPBD</small>
           </span>
           <span class="envelope-body"></span>
-          <span class="wax-seal">❤</span>
+          <span class="wax-seal" id="wax-seal">❤</span>
         </span>
-        <span class="cta-pill">Chạm để mở quà 🎁</span>
+        <span class="cta-pill" id="open-cta-pill">Chạm để mở quà 🎁</span>
       </button>
     </div>
   </main>
