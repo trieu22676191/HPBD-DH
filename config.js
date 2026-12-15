@@ -8,6 +8,8 @@ window.HPBD_CONFIG = {
   issueNumber: "SỐ ĐẶC BIỆT • NO. 01",
   topBadge: "ẤN BẢN ĐỘC QUYỀN • DH",
   dateLabel: "THỨ BẢY, 19/12/2026",
+  // Đặt true để niêm phong & đếm ngược tới unlockDate; đặt false để mở khóa xem trước tự do
+  lockEnabled: false,
   // Thời điểm mở khóa tờ báo (theo giờ Việt Nam +07:00)
   unlockDate: "2026-12-19T00:00:00+07:00",
   unlockDateDisplay: "19/12/2026",

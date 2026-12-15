@@ -56,6 +56,7 @@
 
   function isUnlocked() {
     return (
+      cfg.lockEnabled === false ||
       isPreviewMode() ||
       !unlockTimestamp ||
       Number.isNaN(unlockTimestamp) ||
@@ -72,7 +73,7 @@
     const preview = isPreviewMode();
     const remaining = unlockTimestamp - Date.now();
 
-    if (!preview && unlockTimestamp && !Number.isNaN(unlockTimestamp) && remaining > 0) {
+    if (cfg.lockEnabled !== false && !preview && unlockTimestamp && !Number.isNaN(unlockTimestamp) && remaining > 0) {
       wasLocked = true;
       const totalSeconds = Math.floor(remaining / 1000);
       const days = Math.floor(totalSeconds / 86400);
@@ -104,7 +105,7 @@
     waxSeal.textContent = "❤";
     openCtaPill.textContent = "📰 Mở đọc ấn bản đặc biệt";
     if (introStamp) {
-      introStamp.textContent = preview ? "CHẾ ĐỘ XEM TRƯỚC" : "ĐÃ PHÁT HÀNH";
+      introStamp.textContent = preview || cfg.lockEnabled === false ? "CHẾ ĐỘ XEM TRƯỚC" : "ĐÃ PHÁT HÀNH";
       introStamp.classList.add("is-open");
     }
 
