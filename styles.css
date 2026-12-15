@@ -866,8 +866,9 @@ body {
 
 .memory-photo {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 20%;
   border: 1px solid var(--ink);
   filter: sepia(14%) contrast(1.03);
 }

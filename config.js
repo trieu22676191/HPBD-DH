@@ -57,21 +57,21 @@ window.HPBD_CONFIG = {
       title: "Rực Rỡ & Tự Tin Tỏa Sáng",
       description: "Luôn vững vàng là chính mình và tận hưởng trọn vẹn từng khoảnh khắc đáng nhớ.",
       accent: "#9b2226",
-      emoji: "✨"
+      image: "img/imag1.png"
     },
     {
       tag: "CHUYÊN MỤC • HÀNH TRÌNH",
       title: "Bước Tiến Vững Chắc",
       description: "Mỗi thử thách đi qua đều trở thành cột mốc đáng tự hào cho hành trình mới.",
       accent: "#b47b2b",
-      emoji: "🗞️"
+      image: "img/image2.png"
     },
     {
       tag: "CHUYÊN MỤC • ĐỜI SỐNG",
       title: "Bình An Trong Từng Ngày",
       description: "Bao quanh bởi tiếng cười, những tách cà phê ngon và những người bạn chân thành.",
       accent: "#2b5876",
-      emoji: "🎈"
+      image: "img/image3.png"
     }
   ]
 };
