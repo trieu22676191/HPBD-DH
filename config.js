@@ -3,10 +3,10 @@
  * Sau khi chỉnh sửa, commit & push lên GitHub để cập nhật trang GitHub Pages.
  */
 window.HPBD_CONFIG = {
-  recipientName: "Cục Dàng",
+  recipientName: "Diệu Hiện",
   newspaperName: "NHẬT BÁO SINH NHẬT",
   issueNumber: "SỐ ĐẶC BIỆT • NO. 01",
-  topBadge: "ẤN BẢN ĐỘC QUYỀN • Cục Dàng",
+  topBadge: "HAPPY BIRTHDAY • Diệu Hiện",
   dateLabel: "THỨ BẢY, 19/12/2026",
   // Đặt true để niêm phong & đếm ngược tới unlockDate; đặt false để mở khóa xem trước tự do
   lockEnabled: false,
@@ -20,11 +20,11 @@ window.HPBD_CONFIG = {
   // Danh sách lời chúc có sẵn (hiển thị cùng lời chúc bạn bè gửi trên trang bìa)
   friendWishes: [],
 
-  introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO Cục Dàng",
+  introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO Diệu Hiện",
   introSubtitle:
     "Số báo kỷ niệm đặc biệt đang được niêm phong tại tòa soạn và sẽ chính thức phát hành đúng ngày 19/12/2026.",
 
-  heroHeadline: "CHÚC MỪNG SINH NHẬT Cục Dàng — TUỔI MỚI RỰC RỠ & BÌNH AN!",
+  heroHeadline: "CHÚC MỪNG SINH NHẬT Diệu Hiện — TUỔI MỚI RỰC RỠ & BÌNH AN!",
   heroLead:
     "Ấn phẩm ghi nhận khoảnh khắc bước sang tuổi mới thật nhiều sức khỏe, niềm vui, công việc hanh thông và chạm tới mọi điều mơ ước.",
 
@@ -33,9 +33,9 @@ window.HPBD_CONFIG = {
 
   // Nội dung bài viết trang nhất (mỗi phần tử là một đoạn văn)
   letterParagraphs: [
-    "Gửi Cục Dàng — nhân vật chính của số báo đặc biệt hôm nay! 🎉",
+    "Gửi Diệu Hiện — nhân vật chính của số báo đặc biệt hôm nay! 🎉",
     "Thêm một tuổi mới, chúc bạn luôn giữ vững ngọn lửa nhiệt huyết, tinh thần lạc quan và tìm thấy thật nhiều niềm vui giản dị trong từng ngày trôi qua.",
-    "Mong rằng mọi dự định sắp tới của Cục Dàng đều thuận buồm xuôi gió, công việc suôn sẻ, sức khỏe dồi dào và xung quanh luôn có những người thật lòng yêu thương, đồng hành.",
+    "Mong rằng mọi dự định sắp tới của Diệu Hiện đều thuận buồm xuôi gió, công việc suôn sẻ, sức khỏe dồi dào và xung quanh luôn có những người thật lòng yêu thương, đồng hành.",
     "Đừng quên nhắm mắt lại, thổi nến trên trang nhất và gửi gắm một điều ước thật đẹp cho hành trình phía trước nhé!"
   ],
   signature: "Thân mến,\nBan Biên Tập • From Triệu",
@@ -43,7 +43,7 @@ window.HPBD_CONFIG = {
   // Chuyên mục "Quẻ vui đầu ngày"
   randomWishes: [
     { emoji: "☀️", text: "Dự báo tuổi mới: Nắng đẹp quanh năm, ngày nào cũng có lý do để mỉm cười!" },
-    { emoji: "🚀", text: "Tin nóng: Mọi kế hoạch và mục tiêu của Cục Dàng đều đang tăng tốc thuận lợi!" },
+    { emoji: "🚀", text: "Tin nóng: Mọi kế hoạch và mục tiêu của Diệu Hiện đều đang tăng tốc thuận lợi!" },
     { emoji: "🍀", text: "Chỉ số may mắn đạt 100%: Bình an ở lại, muộn phiền tự động rời trang!" },
     { emoji: "💼", text: "Sự nghiệp thăng hoa, ý tưởng dồi dào, làm đâu thắng đó!" },
     { emoji: "🎁", text: "Gặp đúng người, đúng thời điểm và nhận thật nhiều niềm vui bất ngờ!" },

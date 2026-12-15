@@ -135,9 +135,29 @@
     }
   }
 
+  // Helper: safely wrap recipient proper name in stylized calligraphy span
+  function renderWithRecipient(el, text, name) {
+    if (!el || !text) return;
+    if (!name || !text.includes(name)) {
+      el.textContent = text;
+      return;
+    }
+    el.textContent = "";
+    const parts = text.split(name);
+    parts.forEach((part, idx) => {
+      if (part) el.appendChild(document.createTextNode(part));
+      if (idx < parts.length - 1) {
+        const span = document.createElement("span");
+        span.className = "recipient-fancy";
+        span.textContent = name;
+        el.appendChild(span);
+      }
+    });
+  }
+
   // Apply config content
   function applyConfig() {
-    const name = cfg.recipientName || "DH";
+    const name = cfg.recipientName || "Diệu Hiện";
     const paperName = cfg.newspaperName || "NHẬT BÁO SINH NHẬT";
     document.title = `${paperName} • ${name} 🗞️`;
 
@@ -152,7 +172,7 @@
     });
 
     const badge = document.getElementById("top-badge-text");
-    if (badge && cfg.topBadge) badge.textContent = cfg.topBadge;
+    if (badge && cfg.topBadge) renderWithRecipient(badge, cfg.topBadge, name);
     const issueLabel = document.getElementById("issue-label");
     if (issueLabel && cfg.issueNumber) issueLabel.textContent = cfg.issueNumber;
     const introIssue = document.getElementById("intro-issue-label");
@@ -160,13 +180,13 @@
     const dateLabel = document.getElementById("celebration-date-label");
     if (dateLabel && cfg.dateLabel) dateLabel.textContent = cfg.dateLabel;
     const introHeadline = document.getElementById("intro-headline");
-    if (introHeadline && cfg.introHeadline) introHeadline.textContent = cfg.introHeadline;
+    if (introHeadline && cfg.introHeadline) renderWithRecipient(introHeadline, cfg.introHeadline, name);
     const introSub = document.getElementById("intro-subtitle");
-    if (introSub && cfg.introSubtitle) introSub.textContent = cfg.introSubtitle;
+    if (introSub && cfg.introSubtitle) renderWithRecipient(introSub, cfg.introSubtitle, name);
     const heroHeadline = document.getElementById("hero-headline");
-    if (heroHeadline && cfg.heroHeadline) heroHeadline.textContent = cfg.heroHeadline;
+    if (heroHeadline && cfg.heroHeadline) renderWithRecipient(heroHeadline, cfg.heroHeadline, name);
     const heroLead = document.getElementById("hero-lead");
-    if (heroLead && cfg.heroLead) heroLead.textContent = cfg.heroLead;
+    if (heroLead && cfg.heroLead) renderWithRecipient(heroLead, cfg.heroLead, name);
     if (letterSignature && cfg.signature) letterSignature.textContent = cfg.signature;
   }
 
@@ -202,7 +222,7 @@
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 80);
     launchBurst(window.innerWidth * 0.25, window.innerHeight * 0.3, 45);
     launchBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 45);
-    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "DH") + " thành hiện thực!");
+    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "Diệu Hiện") + " thành hiện thực!");
   }
 
   function relightCandles() {
@@ -228,6 +248,7 @@
         p.textContent += text[i];
         await new Promise((resolve) => setTimeout(resolve, 16));
       }
+      renderWithRecipient(p, text, cfg.recipientName || "Diệu Hiện");
     }
   }
 
@@ -339,23 +360,9 @@
       emptyBox.className = "reader-wishes-empty";
 
       const msg = document.createElement("p");
-      msg.textContent =
-        "Chưa có lời chúc nào từ bạn bè. Hãy quay lại trang bìa để gửi lời chúc đầu tiên nhé!";
+      msg.textContent = "Chưa có lời chúc nào từ bạn bè.";
 
-      const goCoverBtn = document.createElement("button");
-      goCoverBtn.type = "button";
-      goCoverBtn.className = "secondary-btn";
-      goCoverBtn.textContent = "✍️ Viết lời chúc ở trang bìa";
-      goCoverBtn.addEventListener("click", () => {
-        celebrationStage.hidden = true;
-        introStage.hidden = false;
-        if (guestWishForm) {
-          guestWishForm.scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(() => guestNameInput && guestNameInput.focus(), 350);
-        }
-      });
-
-      emptyBox.append(msg, goCoverBtn);
+      emptyBox.appendChild(msg);
       readerWishesGrid.appendChild(emptyBox);
       return;
     }

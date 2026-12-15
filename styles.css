@@ -322,9 +322,9 @@ body {
 
 .news-dispatch {
   position: relative;
-  width: 248px;
-  height: 138px;
-  padding: 16px 18px;
+  width: min(310px, 84vw);
+  min-height: 142px;
+  padding: 16px 20px;
   background: var(--paper-card);
   border: 2px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
@@ -354,8 +354,21 @@ body {
 .dispatch-title {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
   color: var(--ink);
+}
+
+.recipient-fancy,
+[data-recipient] {
+  font-family: "Dancing Script", "Playfair Display", cursive;
+  font-weight: 700;
+  font-size: 1.24em;
+  line-height: 1.1;
+  color: var(--accent-red);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  display: inline-block;
 }
 
 .dispatch-lines {
