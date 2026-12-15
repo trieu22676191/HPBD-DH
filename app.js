@@ -315,7 +315,7 @@
 
   function getAllWishes() {
     const preset = Array.isArray(cfg.friendWishes) ? cfg.friendWishes : [];
-    const local = loadLocalWishes();
+    const local = cfg.wishesEndpoint ? [] : loadLocalWishes();
     const combined = [...remoteWishes, ...local, ...preset];
     const seen = new Set();
     return combined.filter((w) => {
@@ -388,8 +388,10 @@
 
   async function fetchRemoteWishes() {
     if (!cfg.wishesEndpoint) return;
+    if (wishesTotalBadge) wishesTotalBadge.textContent = "Đang tải...";
     try {
-      const res = await fetch(cfg.wishesEndpoint, { method: "GET" });
+      const sep = cfg.wishesEndpoint.includes("?") ? "&" : "?";
+      const res = await fetch(`${cfg.wishesEndpoint}${sep}t=${Date.now()}`, { method: "GET" });
       if (!res.ok) return;
       const data = await res.json();
       if (Array.isArray(data)) {
@@ -397,7 +399,7 @@
         renderReaderWishes();
       }
     } catch {
-      // Keep local wishes if remote endpoint is unavailable
+      renderReaderWishes();
     }
   }
 
@@ -630,19 +632,31 @@
       guestFormStatus.classList.remove("is-error");
       guestFormStatus.textContent = "Đang gửi lời chúc về tòa soạn...";
 
-      const existing = loadLocalWishes();
-      saveLocalWishes([newWish, ...existing]);
-
+      let savedRemotely = false;
       if (cfg.wishesEndpoint) {
         try {
-          await fetch(cfg.wishesEndpoint, {
+          const res = await fetch(cfg.wishesEndpoint, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(newWish)
           });
+          if (res.ok) {
+            savedRemotely = true;
+            await fetchRemoteWishes();
+          }
         } catch {
-          // Local copy already saved
+          savedRemotely = false;
         }
+      } else {
+        const existing = loadLocalWishes();
+        saveLocalWishes([newWish, ...existing]);
+      }
+
+      if (cfg.wishesEndpoint && !savedRemotely) {
+        submitWishBtn.disabled = false;
+        guestFormStatus.classList.add("is-error");
+        guestFormStatus.textContent = "Không gửi được lên máy chủ, bạn thử lại sau ít giây nhé!";
+        return;
       }
 
       guestWishForm.reset();
