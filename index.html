@@ -307,6 +307,27 @@
     </article>
   </main>
 
+  <!-- Memory Detail Modal -->
+  <div id="memory-modal" class="memory-modal" hidden role="dialog" aria-modal="true" aria-labelledby="memory-modal-title">
+    <div class="memory-modal-backdrop" id="memory-modal-backdrop"></div>
+    <article class="memory-modal-card paper-sheet">
+      <button id="memory-modal-close" class="mini-btn memory-modal-close" type="button" aria-label="Đóng chi tiết">
+        ✖ Đóng
+      </button>
+      <div id="memory-modal-media" class="memory-modal-media"></div>
+      <div class="memory-modal-body">
+        <span id="memory-modal-tag" class="memory-tag">CHUYÊN MỤC</span>
+        <h3 id="memory-modal-title" class="memory-modal-title"></h3>
+        <p id="memory-modal-desc" class="memory-modal-desc"></p>
+      </div>
+      <div class="memory-modal-nav">
+        <button id="memory-modal-prev" class="secondary-btn" type="button">← Trước</button>
+        <span id="memory-modal-counter" class="subtle-note">1 / 3</span>
+        <button id="memory-modal-next" class="secondary-btn" type="button">Sau →</button>
+      </div>
+    </article>
+  </div>
+
   <!-- Toast for popped balloons & lock notice -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

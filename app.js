@@ -39,6 +39,16 @@
   const readerWishesGrid = document.getElementById("reader-wishes-grid");
   const wishesTotalBadge = document.getElementById("wishes-total-badge");
   const memoriesGrid = document.getElementById("memories-grid");
+  const memoryModal = document.getElementById("memory-modal");
+  const memoryModalBackdrop = document.getElementById("memory-modal-backdrop");
+  const memoryModalClose = document.getElementById("memory-modal-close");
+  const memoryModalMedia = document.getElementById("memory-modal-media");
+  const memoryModalTag = document.getElementById("memory-modal-tag");
+  const memoryModalTitle = document.getElementById("memory-modal-title");
+  const memoryModalDesc = document.getElementById("memory-modal-desc");
+  const memoryModalPrev = document.getElementById("memory-modal-prev");
+  const memoryModalNext = document.getElementById("memory-modal-next");
+  const memoryModalCounter = document.getElementById("memory-modal-counter");
   const fireworkBtn = document.getElementById("firework-btn");
   const musicToggle = document.getElementById("music-toggle");
   const musicIcon = document.getElementById("music-icon");
@@ -56,6 +66,8 @@
   let toastTimeout = null;
   let countdownInterval = null;
   let wasLocked = false;
+  let lockedClickCount = 0;
+  let activeMemoryIndex = 0;
   const unlockTimestamp = cfg.unlockDate ? Date.parse(cfg.unlockDate) : 0;
 
   function isPreviewMode() {
@@ -110,6 +122,7 @@
     }
 
     countdownPanel.hidden = true;
+    lockedClickCount = 0;
     openGiftBtn.classList.remove("is-locked");
     openGiftBtn.removeAttribute("aria-disabled");
     waxSeal.textContent = "❤";
@@ -265,13 +278,51 @@
     launchBurst(window.innerWidth * 0.35, window.innerHeight * 0.65, 28);
   }
 
+  function openMemoryModal(index) {
+    const memories = cfg.memories || [];
+    if (!memories.length || !memoryModal) return;
+    activeMemoryIndex = ((index % memories.length) + memories.length) % memories.length;
+    const item = memories[activeMemoryIndex];
+
+    memoryModalMedia.innerHTML = "";
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.title || "Kỷ niệm";
+      memoryModalMedia.appendChild(img);
+    } else {
+      const emojiBox = document.createElement("div");
+      emojiBox.className = "memory-modal-emoji";
+      emojiBox.textContent = item.emoji || "🗞️";
+      memoryModalMedia.appendChild(emojiBox);
+    }
+
+    memoryModalTag.textContent = item.tag || "Kỷ niệm";
+    memoryModalTag.style.background = item.accent || "var(--accent-red)";
+    memoryModalTitle.textContent = item.title || "";
+    memoryModalDesc.textContent = item.detail || item.description || "";
+    memoryModalCounter.textContent = `${activeMemoryIndex + 1} / ${memories.length}`;
+
+    memoryModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMemoryModal() {
+    if (!memoryModal || memoryModal.hidden) return;
+    memoryModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
   // Render memory cards
   function renderMemories() {
     const memories = cfg.memories || [];
     memoriesGrid.innerHTML = "";
-    memories.forEach((item) => {
+    memories.forEach((item, idx) => {
       const card = document.createElement("article");
       card.className = "memory-card";
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", `Xem chi tiết ${item.title || "kỷ niệm"}`);
       if (item.accent) {
         card.style.setProperty("--card-accent", item.accent);
       }
@@ -301,7 +352,18 @@
       const desc = document.createElement("p");
       desc.textContent = item.description || "";
 
-      card.append(tag, title, desc);
+      const more = document.createElement("span");
+      more.className = "memory-more";
+      more.textContent = "🔍 Bấm xem chi tiết";
+
+      card.append(tag, title, desc, more);
+      card.addEventListener("click", () => openMemoryModal(idx));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMemoryModal(idx);
+        }
+      });
       memoriesGrid.appendChild(card);
     });
   }
@@ -582,12 +644,19 @@
   // Stage transitions & event listeners
   openGiftBtn.addEventListener("click", () => {
     if (!isUnlocked()) {
+      lockedClickCount += 1;
       openGiftBtn.classList.remove("is-shaking");
       void openGiftBtn.offsetWidth;
       openGiftBtn.classList.add("is-shaking");
       setTimeout(() => openGiftBtn.classList.remove("is-shaking"), 450);
-      const dateText = cfg.unlockDateDisplay || "16/12/2026";
-      showToast(`🔒 Ấn bản đang niêm phong! Hẹn phát hành vào ngày ${dateText} nhé 🗞️`);
+
+      let lockedMessage = "Có cố bấm cũng không mở đâu hehe";
+      if (lockedClickCount >= 7) {
+        lockedMessage = "Chờ thêm xíu điiiii, nổ bây giờ!";
+      } else if (lockedClickCount >= 4) {
+        lockedMessage = "Lì vậy đã bảo là không mở được rồi";
+      }
+      showToast(lockedMessage);
       return;
     }
 
@@ -701,6 +770,18 @@
   musicToggle.addEventListener("click", () => {
     if (isPlayingMusic) stopMusic();
     else startMusic();
+  });
+
+  if (memoryModalClose) memoryModalClose.addEventListener("click", closeMemoryModal);
+  if (memoryModalBackdrop) memoryModalBackdrop.addEventListener("click", closeMemoryModal);
+  if (memoryModalPrev) memoryModalPrev.addEventListener("click", () => openMemoryModal(activeMemoryIndex - 1));
+  if (memoryModalNext) memoryModalNext.addEventListener("click", () => openMemoryModal(activeMemoryIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!memoryModal || memoryModal.hidden) return;
+    if (e.key === "Escape") closeMemoryModal();
+    else if (e.key === "ArrowLeft") openMemoryModal(activeMemoryIndex - 1);
+    else if (e.key === "ArrowRight") openMemoryModal(activeMemoryIndex + 1);
   });
 
   window.addEventListener("resize", resizeCanvas);

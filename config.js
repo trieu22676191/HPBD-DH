@@ -11,8 +11,8 @@ window.HPBD_CONFIG = {
   // Đặt true để niêm phong & đếm ngược tới unlockDate; đặt false để mở khóa xem trước tự do
   lockEnabled: true,
   // Thời điểm mở khóa tờ báo (theo giờ Việt Nam +07:00)
-  unlockDate: "2026-12-15T23:37:00+07:00",
-  unlockDateDisplay: "23:37 (15/12/2026)",
+  unlockDate: "2026-12-15T23:45:00+07:00",
+  unlockDateDisplay: "23:45 (15/12/2026)",
   // Thêm ?preview=trieu vào cuối URL để chủ sở hữu xem trước nội dung trước ngày mở khóa
   previewKey: "trieu",
   // (Tùy chọn) Dán URL Google Apps Script / API JSON nếu muốn đồng bộ lời chúc giữa nhiều thiết bị
