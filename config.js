@@ -16,7 +16,7 @@ window.HPBD_CONFIG = {
   // Thêm ?preview=trieu vào cuối URL để chủ sở hữu xem trước nội dung trước ngày mở khóa
   previewKey: "trieu",
   // (Tùy chọn) Dán URL Google Apps Script / API JSON nếu muốn đồng bộ lời chúc giữa nhiều thiết bị
-  wishesEndpoint: "",
+  wishesEndpoint: "https://script.google.com/macros/s/AKfycbw_79kbjvsHMvLXdfs7nbVGrmZ-Qa9udmyFnlt_tXgcLYRxr_-Qk_Q53Jbt9l6O-qLzIQ/exec",
   // Danh sách lời chúc có sẵn (hiển thị cùng lời chúc bạn bè gửi trên trang bìa)
   friendWishes: [],
 
