@@ -15,6 +15,10 @@ window.HPBD_CONFIG = {
   unlockDateDisplay: "19/12/2026",
   // Thêm ?preview=trieu vào cuối URL để chủ sở hữu xem trước nội dung trước ngày mở khóa
   previewKey: "trieu",
+  // (Tùy chọn) Dán URL Google Apps Script / API JSON nếu muốn đồng bộ lời chúc giữa nhiều thiết bị
+  wishesEndpoint: "",
+  // Danh sách lời chúc có sẵn (hiển thị cùng lời chúc bạn bè gửi trên trang bìa)
+  friendWishes: [],
 
   introHeadline: "TIN ĐẶC BIỆT: ẤN BẢN SINH NHẬT DÀNH RIÊNG CHO Cục Dàng",
   introSubtitle:

@@ -26,8 +26,16 @@
   const drawWishBtn = document.getElementById("draw-wish-btn");
   const wishEmoji = document.getElementById("wish-emoji");
   const wishText = document.getElementById("wish-text");
-  const sendLoveBtn = document.getElementById("send-love-btn");
-  const loveCountEl = document.getElementById("love-count");
+  const viewWishesBtn = document.getElementById("view-wishes-btn");
+  const wishCountEl = document.getElementById("wish-count");
+  const guestWishForm = document.getElementById("guest-wish-form");
+  const guestNameInput = document.getElementById("guest-name");
+  const guestMessageInput = document.getElementById("guest-message");
+  const submitWishBtn = document.getElementById("submit-wish-btn");
+  const guestFormStatus = document.getElementById("guest-form-status");
+  const readerWishesSection = document.getElementById("reader-wishes-section");
+  const readerWishesGrid = document.getElementById("reader-wishes-grid");
+  const wishesTotalBadge = document.getElementById("wishes-total-badge");
   const memoriesGrid = document.getElementById("memories-grid");
   const fireworkBtn = document.getElementById("firework-btn");
   const musicToggle = document.getElementById("music-toggle");
@@ -275,10 +283,127 @@
     });
   }
 
+  const STORAGE_KEY = "hpbd_dh_friend_wishes_v1";
+  let remoteWishes = [];
+
+  function loadLocalWishes() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalWishes(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  function formatWishTime(dateObj) {
+    const d = pad2(dateObj.getDate());
+    const m = pad2(dateObj.getMonth() + 1);
+    const y = dateObj.getFullYear();
+    const hh = pad2(dateObj.getHours());
+    const mm = pad2(dateObj.getMinutes());
+    return `${d}/${m}/${y} • ${hh}:${mm}`;
+  }
+
+  function getAllWishes() {
+    const preset = Array.isArray(cfg.friendWishes) ? cfg.friendWishes : [];
+    const local = loadLocalWishes();
+    const combined = [...remoteWishes, ...local, ...preset];
+    const seen = new Set();
+    return combined.filter((w) => {
+      if (!w || !w.name || !w.message) return false;
+      const key = `${w.name}|${w.message}|${w.date || ""}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function renderReaderWishes() {
+    const wishes = getAllWishes();
+    if (wishCountEl) wishCountEl.textContent = String(wishes.length);
+    if (wishesTotalBadge) wishesTotalBadge.textContent = `${wishes.length} lời chúc`;
+    if (!readerWishesGrid) return;
+
+    readerWishesGrid.innerHTML = "";
+    if (!wishes.length) {
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "reader-wishes-empty";
+
+      const msg = document.createElement("p");
+      msg.textContent =
+        "Chưa có lời chúc nào từ bạn bè. Hãy quay lại trang bìa để gửi lời chúc đầu tiên nhé!";
+
+      const goCoverBtn = document.createElement("button");
+      goCoverBtn.type = "button";
+      goCoverBtn.className = "secondary-btn";
+      goCoverBtn.textContent = "✍️ Viết lời chúc ở trang bìa";
+      goCoverBtn.addEventListener("click", () => {
+        celebrationStage.hidden = true;
+        introStage.hidden = false;
+        if (guestWishForm) {
+          guestWishForm.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => guestNameInput && guestNameInput.focus(), 350);
+        }
+      });
+
+      emptyBox.append(msg, goCoverBtn);
+      readerWishesGrid.appendChild(emptyBox);
+      return;
+    }
+
+    wishes.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "reader-wish-card";
+
+      const meta = document.createElement("div");
+      meta.className = "reader-wish-meta";
+
+      const author = document.createElement("span");
+      author.className = "reader-wish-author";
+      author.textContent = item.name;
+
+      const time = document.createElement("span");
+      time.className = "reader-wish-time";
+      time.textContent = item.date || "Bạn đọc";
+
+      meta.append(author, time);
+
+      const body = document.createElement("p");
+      body.className = "reader-wish-message";
+      body.textContent = item.message;
+
+      card.append(meta, body);
+      readerWishesGrid.appendChild(card);
+    });
+  }
+
+  async function fetchRemoteWishes() {
+    if (!cfg.wishesEndpoint) return;
+    try {
+      const res = await fetch(cfg.wishesEndpoint, { method: "GET" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        remoteWishes = data;
+        renderReaderWishes();
+      }
+    } catch {
+      // Keep local wishes if remote endpoint is unavailable
+    }
+  }
+
   // Floating hearts
   function spawnFloatingHeart() {
     loveCount += 1;
-    loveCountEl.textContent = String(loveCount);
     const heart = document.createElement("span");
     heart.className = "floating-heart";
     heart.textContent = ["❤️", "🗞️", "💛", "🎉", "✨"][loveCount % 5];
@@ -476,7 +601,58 @@
   relightBtn.addEventListener("click", relightCandles);
   replayTypingBtn.addEventListener("click", playLetterTyping);
   drawWishBtn.addEventListener("click", drawRandomWish);
-  sendLoveBtn.addEventListener("click", spawnFloatingHeart);
+  viewWishesBtn.addEventListener("click", () => {
+    spawnFloatingHeart();
+    if (!readerWishesSection) return;
+    readerWishesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    readerWishesSection.classList.add("is-highlighted");
+    setTimeout(() => readerWishesSection.classList.remove("is-highlighted"), 1300);
+  });
+
+  if (guestWishForm) {
+    guestWishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = (guestNameInput.value || "").trim();
+      const message = (guestMessageInput.value || "").trim();
+      if (!name || !message) {
+        guestFormStatus.textContent = "Vui lòng nhập đầy đủ tên và lời chúc nhé!";
+        guestFormStatus.classList.add("is-error");
+        return;
+      }
+
+      const newWish = {
+        name,
+        message,
+        date: formatWishTime(new Date())
+      };
+
+      submitWishBtn.disabled = true;
+      guestFormStatus.classList.remove("is-error");
+      guestFormStatus.textContent = "Đang gửi lời chúc về tòa soạn...";
+
+      const existing = loadLocalWishes();
+      saveLocalWishes([newWish, ...existing]);
+
+      if (cfg.wishesEndpoint) {
+        try {
+          await fetch(cfg.wishesEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(newWish)
+          });
+        } catch {
+          // Local copy already saved
+        }
+      }
+
+      guestWishForm.reset();
+      submitWishBtn.disabled = false;
+      renderReaderWishes();
+      guestFormStatus.textContent = "✓ Đã ghi nhận lời chúc! Tòa soạn sẽ hiển thị ở cuối tờ báo.";
+      launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.6, 36);
+      showToast("💌 Đã gửi lời chúc thành công!");
+    });
+  }
 
   fireworkBtn.addEventListener("click", () => {
     const x = window.innerWidth * (0.2 + Math.random() * 0.6);
@@ -496,6 +672,8 @@
   startCountdown();
   buildCandles();
   renderMemories();
+  renderReaderWishes();
+  fetchRemoteWishes();
   resizeCanvas();
   requestAnimationFrame(renderCanvas);
 })();

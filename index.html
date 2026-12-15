@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Background confetti & fireworks canvas -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -92,6 +93,47 @@
           </span>
           <span class="cta-pill" id="open-cta-pill">📰 Mở đọc ấn bản đặc biệt</span>
         </button>
+
+        <!-- Friend Wish Submission Coupon on Cover -->
+        <section class="guestbook-coupon" aria-labelledby="guestbook-title">
+          <div class="coupon-scissors" aria-hidden="true">✂ — — — PHIẾU GỬI BÀI TÒA SOẠN — — —</div>
+          <p class="kicker center">GÓC BẠN BÈ • GỬI LỜI CHÚC</p>
+          <h2 class="guestbook-title" id="guestbook-title">
+            ✉️ Nhắn gửi lời chúc tới <span data-recipient>DH</span>
+          </h2>
+          <p class="guestbook-desc">
+            Bạn bè ghé thăm có thể để lại lời chúc tại đây để tòa soạn in ở trang cuối tờ báo!
+          </p>
+
+          <form id="guest-wish-form" class="guest-form">
+            <div class="form-field">
+              <label for="guest-name">Tên / Biệt danh của bạn</label>
+              <input
+                id="guest-name"
+                name="guestName"
+                type="text"
+                maxlength="50"
+                placeholder="Ví dụ: Minh Anh, Hội bạn thân..."
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="guest-message">Lời chúc sinh nhật</label>
+              <textarea
+                id="guest-message"
+                name="guestMessage"
+                rows="3"
+                maxlength="300"
+                placeholder="Viết lời chúc của bạn dành cho nhân vật chính..."
+                required
+              ></textarea>
+            </div>
+            <button id="submit-wish-btn" class="primary-btn full-width" type="submit">
+              📨 Gửi lời chúc tới tòa soạn
+            </button>
+            <p id="guest-form-status" class="guest-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
       </div>
 
       <div class="paper-footer-strip">
@@ -169,7 +211,8 @@
               </div>
             </div>
             <p class="photo-caption">
-              <em>Chú thích ảnh:</em> Chiếc bánh kem kỷ niệm được đặt riêng tại tòa soạn dành tặng <span data-recipient>DH</span>.
+              <em>Chú thích ảnh:</em> Chiếc bánh kem kỷ niệm được đặt riêng tại tòa soạn dành tặng <span
+                data-recipient>DH</span>.
             </p>
           </div>
         </div>
@@ -206,8 +249,8 @@
             <button id="draw-wish-btn" class="primary-btn full-width" type="button">
               🎲 Rút bản tin may mắn
             </button>
-            <button id="send-love-btn" class="secondary-btn full-width" type="button">
-              ❤️ Gửi lời chúc (<span id="love-count">0</span>)
+            <button id="view-wishes-btn" class="secondary-btn full-width" type="button">
+              💌 Xem lời chúc (<span id="wish-count">0</span>)
             </button>
           </div>
         </div>
@@ -218,7 +261,6 @@
               <p class="kicker">CHUYÊN SAN KỶ NIỆM</p>
               <h2 class="section-subhead">Những điều đáng nhớ</h2>
             </div>
-            <span class="subtle-note">Chỉnh sửa trong config.js</span>
           </div>
           <div id="memories-grid" class="memories-grid"></div>
         </div>
@@ -226,9 +268,27 @@
 
       <div class="double-rule"></div>
 
+      <!-- Bottom Section: Reader Wishes from Cover Page -->
+      <section id="reader-wishes-section" class="reader-wishes-section" aria-labelledby="reader-wishes-heading">
+        <div class="panel-head">
+          <div>
+            <p class="kicker">HỘP THƯ BẠN ĐỌC • LỜI CHÚC TỪ BẠN BÈ</p>
+            <h2 class="section-subhead" id="reader-wishes-heading">
+              💌 Lời chúc gửi tới <span data-recipient>DH</span>
+            </h2>
+          </div>
+          <span id="wishes-total-badge" class="subtle-note">0 lời chúc</span>
+        </div>
+
+        <div id="reader-wishes-grid" class="reader-wishes-grid"></div>
+      </section>
+
+      <div class="double-rule"></div>
+
       <footer class="page-footer">
         <p>
-          © 2026 <span data-newspaper-name>NHẬT BÁO SINH NHẬT</span> • Ấn bản dành riêng cho <strong data-recipient>DH</strong> •
+          © 2026 <span data-newspaper-name>NHẬT BÁO SINH NHẬT</span> • Ấn bản dành riêng cho <strong
+            data-recipient>DH</strong> •
           <button id="back-to-intro-btn" class="link-btn" type="button">Xem lại trang bìa</button>
         </p>
       </footer>
@@ -241,4 +301,5 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
