@@ -539,158 +539,438 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 18px 10px;
+  padding: 20px 10px 18px;
+  perspective: 900px;
   background:
-    radial-gradient(circle at 50% 42%, #f9f2e3 0%, #eadec6 100%);
+    radial-gradient(circle at 50% 42%, #fbf5e8 0%, #eadcc0 100%);
   border: 1px solid var(--rule);
+  overflow: hidden;
 }
 
 .cake-wrapper {
   position: relative;
-  width: 230px;
-  padding-top: 52px;
+  width: 252px;
+  padding-top: 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
   user-select: none;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--cake-rx, 0deg)) rotateY(var(--cake-ry, 0deg));
+  transition: transform 0.22s ease-out;
 }
 
 .candles {
   position: absolute;
-  top: 4px;
+  top: 32px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateZ(20px);
   display: flex;
-  gap: 18px;
-  z-index: 4;
+  align-items: flex-end;
+  gap: 0;
+  z-index: 8;
+  transform-style: preserve-3d;
 }
 
-.candle {
+.candle.candle--num {
   position: relative;
-  width: 11px;
-  height: 44px;
-  border-radius: 4px 4px 2px 2px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #fff8eb,
-    #fff8eb 6px,
-    #9b2226 6px,
-    #9b2226 12px
-  );
-  border: 1px solid rgba(30, 27, 24, 0.45);
+  width: 44px;
+  height: 58px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  transform: translateY(var(--arc-y, 0px)) translateZ(var(--arc-z, 0px));
 }
 
-.candle::before {
-  content: "";
+.candle.candle--num + .candle.candle--num {
+  margin-left: -10px;
+}
+
+.candle.candle--num::before,
+.candle.candle--num::after {
+  display: none;
+}
+
+.candle-num-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(72, 34, 16, 0.32));
+}
+
+.candle-flame-anchor {
   position: absolute;
-  top: -6px;
+  top: 5px;
+  left: var(--wick-x, 50%);
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+
+.candle-wick {
+  position: absolute;
+  top: -7px;
   left: 50%;
-  width: 2px;
-  height: 6px;
+  width: 2.2px;
+  height: 8px;
   transform: translateX(-50%);
-  background: var(--ink);
+  background: #2b211a;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+/* Realistic Multi-Layer Candle Flame */
+.flame-halo {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 46px;
+  height: 50px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 209, 102, 0.58) 0%,
+    rgba(255, 145, 25, 0.25) 45%,
+    transparent 74%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  animation: haloPulse var(--halo-speed, 0.9s) var(--flicker-delay, 0s) infinite alternate ease-in-out;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 1;
 }
 
 .flame {
   position: absolute;
-  top: -23px;
+  top: -31px;
   left: 50%;
-  width: 13px;
-  height: 19px;
+  width: 14px;
+  height: 26px;
+  transform-origin: 50% 94%;
   transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #fff7b2 0%, #ffb703 55%, #d95d16 100%);
-  box-shadow: 0 0 14px rgba(255, 183, 3, 0.75);
-  animation: flicker 0.9s infinite alternate ease-in-out;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  border-radius: 50% 50% 48% 48% / 78% 78% 22% 22%;
+  background:
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(90, 175, 255, 0.72) 0%,
+      rgba(90, 175, 255, 0) 32%
+    ),
+    radial-gradient(
+      ellipse at 50% 66%,
+      #fffbe0 0%,
+      #ffd166 36%,
+      #ff7b00 72%,
+      rgba(220, 47, 2, 0.92) 100%
+    );
+  box-shadow:
+    0 0 12px rgba(255, 210, 90, 0.95),
+    0 0 24px rgba(255, 125, 0, 0.65);
+  filter: blur(0.45px);
+  animation: flameDance var(--flicker-speed, 1.35s) var(--flicker-delay, 0s) infinite ease-in-out;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 3;
 }
 
-.candle.is-out .flame {
+.flame-core {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 7px;
+  height: 15px;
+  transform-origin: 50% 90%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 48% 48% / 76% 76% 24% 24%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    #ffffff 0%,
+    #fff7bd 55%,
+    rgba(255, 196, 60, 0) 100%
+  );
+  animation: corePulse calc(var(--flicker-speed, 1.35s) * 0.75) var(--flicker-delay, 0s) infinite ease-in-out;
+}
+
+.flame-spark {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe08a;
+  box-shadow: 0 0 6px #ff9e00;
   opacity: 0;
-  transform: translateX(-50%) scale(0.2);
+  pointer-events: none;
+  animation: sparkRise 2.2s var(--flicker-delay, 0s) infinite ease-out;
+  z-index: 4;
+}
+
+.candle.is-out .flame,
+.candle.is-out .flame-halo,
+.candle.is-out .flame-spark {
+  opacity: 0;
+  animation: none;
+  transform: translateX(-50%) scale(0.15);
 }
 
 .smoke {
   position: absolute;
-  top: -22px;
+  top: -24px;
   left: 50%;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(90, 82, 72, 0.45);
+  background: rgba(90, 82, 72, 0.5);
+  filter: blur(1.5px);
   opacity: 0;
   pointer-events: none;
 }
 
 .candle.is-out .smoke {
-  animation: smokeRise 1.2s ease-out forwards;
+  animation: smokeRise 1.4s ease-out forwards;
 }
 
+/* 3D Elliptical Cream Top Cap */
 .cake-top-icing {
-  width: 152px;
-  height: 15px;
-  border-radius: 12px 12px 4px 4px;
-  background: linear-gradient(180deg, #fffaf0, #f0dfc4);
+  position: relative;
+  width: 156px;
+  height: 34px;
+  margin-bottom: -18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 34% 32%,
+    #ffffff 0%,
+    #fff7e8 52%,
+    #ebd2b0 100%
+  );
   border: 1.5px solid var(--ink);
-  z-index: 3;
+  box-shadow:
+    0 4px 0 #e6ccb0,
+    0 5.5px 0 var(--ink),
+    0 0 24px rgba(255, 196, 77, 0.5);
+  transform: translateZ(18px);
+  transition: box-shadow 0.4s ease;
+  z-index: 6;
+}
+
+.cake-wrapper.is-blown .cake-top-icing {
+  box-shadow:
+    0 4px 0 #e6ccb0,
+    0 5.5px 0 var(--ink);
 }
 
 .cake-tier {
   position: relative;
-  border-radius: 10px 10px 14px 14px;
   border: 1.5px solid var(--ink);
-  overflow: hidden;
+  transform-style: preserve-3d;
 }
 
+/* Top 3D Cylinder Tier */
 .cake-tier--top {
-  width: 152px;
-  height: 44px;
-  margin-top: -3px;
-  background: linear-gradient(180deg, #d48c6a, #b86646);
-  z-index: 2;
+  width: 156px;
+  height: 58px;
+  border-top: none;
+  border-radius: 0 0 78px 78px / 0 0 18px 18px;
+  background:
+    linear-gradient(
+      90deg,
+      #e6ab8b 0%,
+      #d68a68 28%,
+      #b76545 66%,
+      #8b3f29 100%
+    );
+  box-shadow:
+    inset 0 -8px 12px rgba(45, 20, 12, 0.28),
+    0 9px 14px rgba(56, 28, 16, 0.34);
+  transform: translateZ(12px);
+  z-index: 5;
 }
 
+/* Sculpted 3D Icing Drips */
 .cake-drips {
   position: absolute;
-  top: 0;
+  top: 19px;
   left: 0;
   right: 0;
-  height: 13px;
-  background:
-    radial-gradient(circle at 12px 0, #f5e6cf 10px, transparent 11px),
-    radial-gradient(circle at 42px 0, #f5e6cf 13px, transparent 14px),
-    radial-gradient(circle at 76px 0, #f5e6cf 11px, transparent 12px),
-    radial-gradient(circle at 110px 0, #f5e6cf 14px, transparent 15px),
-    radial-gradient(circle at 140px 0, #f5e6cf 10px, transparent 11px);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 6px;
+  pointer-events: none;
 }
 
+.cake-drips span {
+  display: block;
+  width: 18px;
+  height: 15px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f1dec2 68%, #dec09b 100%);
+  border: 1px solid rgba(30, 27, 24, 0.55);
+  border-top: none;
+  box-shadow: 0 3px 4px rgba(58, 28, 16, 0.24);
+}
+
+.cake-drips span:nth-child(2) {
+  height: 22px;
+  width: 20px;
+}
+
+.cake-drips span:nth-child(3) {
+  height: 15px;
+}
+
+.cake-drips span:nth-child(4) {
+  height: 23px;
+  width: 19px;
+}
+
+.cake-drips span:nth-child(5) {
+  height: 17px;
+}
+
+.cake-drips span:nth-child(6) {
+  height: 13px;
+  width: 16px;
+}
+
+/* Bottom 3D Cylinder Tier */
 .cake-tier--bottom {
-  width: 204px;
-  height: 58px;
-  margin-top: -4px;
-  background: linear-gradient(180deg, #c97b59, #9b4b32);
+  width: 212px;
+  height: 78px;
+  margin-top: -16px;
+  border-radius: 0 0 106px 106px / 0 0 24px 24px;
+  background:
+    linear-gradient(
+      90deg,
+      #de9c7b 0%,
+      #c97957 26%,
+      #a85639 68%,
+      #7c3320 100%
+    );
+  box-shadow:
+    inset 0 -10px 14px rgba(36, 15, 10, 0.3),
+    0 10px 14px rgba(45, 24, 15, 0.34);
+  transform: translateZ(6px);
+  z-index: 3;
+}
+
+/* Piped Cream Lettering Directly on Cake (No Box/Frame) */
+.cake-banner {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 196px;
+  transform: translateX(-50%) translateZ(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cake-banner-top {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #fff9ee;
+  line-height: 1.2;
+  text-shadow:
+    0 1.5px 0 rgba(62, 22, 10, 0.85),
+    0 2px 4px rgba(25, 10, 5, 0.45);
+}
+
+.cake-banner-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffe8a3;
+  line-height: 1.15;
+  text-shadow:
+    0 2px 0 rgba(62, 22, 10, 0.92),
+    0 3px 6px rgba(25, 10, 5, 0.5);
+}
+
+/* Elliptical 3D Top Surface of Bottom Tier */
+.cake-tier--bottom::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -1.5px;
+  width: calc(100% + 3px);
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 35% 32%,
+    #fffcf5 0%,
+    #f3e0c2 58%,
+    #d6b38b 100%
+  );
+  border: 1.5px solid var(--ink);
+  box-shadow: inset 0 -5px 12px rgba(96, 48, 28, 0.28);
 }
 
 .cake-sprinkles {
   position: absolute;
-  inset: 14px 16px;
+  inset: 58px 14px 6px;
   background-image:
-    radial-gradient(#ffd166 2px, transparent 2.5px),
-    radial-gradient(#fff8eb 2px, transparent 2.5px),
-    radial-gradient(#9b2226 2px, transparent 2.5px);
-  background-size: 36px 24px, 44px 28px, 52px 30px;
-  background-position: 0 0, 14px 10px, 24px 4px;
-  opacity: 0.92;
+    radial-gradient(circle, #ffe066 2.2px, transparent 2.8px),
+    radial-gradient(circle, #fff8eb 2.2px, transparent 2.8px),
+    radial-gradient(circle, #9b2226 2.2px, transparent 2.8px);
+  background-size: 32px 16px, 40px 18px, 46px 18px;
+  background-position: 2px 2px, 14px 8px, 24px 3px;
+  opacity: 0.9;
 }
 
+/* 3D Ceramic Pedestal Plate */
 .cake-plate {
-  width: 236px;
-  height: 14px;
-  margin-top: -2px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ded5c3, #b5aa95);
+  position: relative;
+  width: 248px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 36% 32%,
+    #f8f3e8 0%,
+    #ded4be 58%,
+    #b6aa92 100%
+  );
   border: 1.5px solid var(--ink);
+  box-shadow:
+    0 6px 0 #a3967d,
+    0 7.5px 0 var(--ink),
+    0 18px 26px rgba(30, 27, 24, 0.26);
+  transform: translateZ(0);
+  z-index: 1;
+}
+
+.cake-plate::before {
+  content: "";
+  position: absolute;
+  inset: 6px 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 27, 24, 0.22);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(30, 27, 24, 0.16) 0%,
+    transparent 74%
+  );
+}
+
+.cake-shadow {
+  width: 224px;
+  height: 18px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(30, 27, 24, 0.24) 0%, transparent 72%);
+  transform: translateX(calc(var(--cake-ry, 0deg) * -0.4));
+  transition: transform 0.22s ease-out;
 }
 
 .cake-hint {
@@ -950,8 +1230,8 @@ textarea {
   height: 60px;
   border-radius: 50% 50% 48% 48%;
   border: 1.5px solid rgba(30, 27, 24, 0.55);
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none;
+  opacity: 0.88;
   box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.14);
   animation: floatUp linear forwards;
 }
@@ -1288,23 +1568,78 @@ textarea {
   }
 }
 
-@keyframes flicker {
+@keyframes flameDance {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) skewX(-1deg) rotate(-1.5deg);
+  }
+  18% {
+    transform: translateX(-50%) scale(0.95, 1.09) skewX(3deg) rotate(2deg);
+  }
+  36% {
+    transform: translateX(-50%) scale(1.04, 0.92) skewX(-3.5deg) rotate(-3deg);
+  }
+  55% {
+    transform: translateX(-50%) scale(0.97, 1.12) skewX(2deg) rotate(1.5deg);
+  }
+  74% {
+    transform: translateX(-50%) scale(1.05, 0.96) skewX(-2deg) rotate(-2deg);
+  }
+  88% {
+    transform: translateX(-50%) scale(0.94, 1.06) skewX(2.5deg) rotate(2.5deg);
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.88, 1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes haloPulse {
   0% {
-    transform: translateX(-50%) scale(1) rotate(-3deg);
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0.72;
   }
   100% {
-    transform: translateX(-50%) scale(1.08, 0.94) rotate(3deg);
+    transform: translateX(-50%) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 5px), -22px) scale(0.2);
   }
 }
 
 @keyframes smokeRise {
   0% {
-    opacity: 0.75;
+    opacity: 0.78;
     transform: translate(-50%, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate(calc(-50% + 5px), -18px) scale(1.5);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -34px) scale(2.2);
+    transform: translate(calc(-50% - 4px), -40px) scale(2.4);
   }
 }
 
@@ -1417,6 +1752,12 @@ textarea {
     padding: 16px 14px;
     max-height: 92dvh;
   }
+
+  .balloon {
+    width: 38px;
+    height: 48px;
+    opacity: 0.82;
+  }
 }
 
 @media (max-width: 440px) {
@@ -1437,9 +1778,9 @@ textarea {
   }
 
   .cake-wrapper {
-    transform: scale(0.86);
+    transform: scale(0.84) rotateX(var(--cake-rx, 0deg)) rotateY(var(--cake-ry, 0deg));
     transform-origin: top center;
-    margin-bottom: -16px;
+    margin-bottom: -24px;
   }
 
   .photo-frame {

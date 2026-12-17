@@ -47,7 +47,11 @@ window.HPBD_CONFIG = {
     { emoji: "🍀", text: "Chỉ số may mắn đạt 100%: Bình an ở lại, muộn phiền tự động rời trang!" },
     { emoji: "💼", text: "Sự nghiệp thăng hoa, ý tưởng dồi dào, làm đâu thắng đó!" },
     { emoji: "🎁", text: "Gặp đúng người, đúng thời điểm và nhận thật nhiều niềm vui bất ngờ!" },
-    { emoji: "☕", text: "Giữa những ngày bận rộn vẫn luôn có những khoảng lặng thật chill và ấm áp!" }
+    { emoji: "☕", text: "Giữa những ngày bận rộn vẫn luôn có những khoảng lặng thật chill và ấm áp!" },
+    { emoji: "💰", text: "Bản tin tài lộc: Ví tiền dày thêm từng ngày, thích gì mua nấy không cần nhìn giá!" },
+    { emoji: "✈️", text: "Chuyên mục du lịch: Năm nay tha hồ đi đây đi đó, check-in những nơi mình hằng mơ!" },
+    { emoji: "🌸", text: "Sức khỏe dồi dào, ngủ ngon mỗi tối, sáng dậy luôn rạng rỡ và tràn đầy năng lượng!" },
+    { emoji: "💌", text: "Tín hiệu vũ trụ: Luôn được yêu thương, chiều chuộng và gặp toàn những điều tử tế!" }
   ],
 
   // 3 bài viết / thẻ kỷ niệm (có thể thêm thuộc tính image: "images/photo1.jpg" nếu muốn chèn ảnh thật)

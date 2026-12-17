@@ -16,6 +16,7 @@
   const cdSeconds = document.getElementById("cd-seconds");
   const backToIntroBtn = document.getElementById("back-to-intro-btn");
   const candlesContainer = document.getElementById("candles-container");
+  const cakeArena = document.getElementById("cake-arena");
   const cakeWrapper = document.getElementById("cake-wrapper");
   const cakeHint = document.getElementById("cake-hint");
   const blowCandlesBtn = document.getElementById("blow-candles-btn");
@@ -212,21 +213,67 @@
     }, 3200);
   }
 
-  // Build candles
+  // Build 3D number candles ("1" and "9") planted on top of the cake
   function buildCandles() {
-    const count = Math.max(1, Math.min(9, cfg.candleCount || 5));
+    const numeralShapes = [
+      {
+        digit: "1",
+        wickX: "58%",
+        arcY: 4,
+        arcZ: 8,
+        // Bold serif "1" extruded in 3D gold-crimson wax
+        depthD: "M21 8 L13 15 L16 19 L22 15 L22 49 L14 49 L14 55 L35 55 L35 49 L28 49 L28 8 Z",
+        frontD: "M19 6 L11 13 L14 17 L20 13 L20 47 L12 47 L12 53 L33 53 L33 47 L26 47 L26 6 Z"
+      },
+      {
+        digit: "9",
+        wickX: "50%",
+        arcY: 4,
+        arcZ: 8,
+        // Bold rounded "9" extruded in 3D gold-crimson wax
+        depthD:
+          "M22 8 C13 8 8 14 8 22 C8 30 13 35 20 35 C23 35 26 34 28 32 C27 41 23 47 16 49 L14 49 L14 55 L19 55 C30 53 36 42 36 25 C36 14 31 8 22 8 Z M22 14 C26 14 28 17 28 22 C28 26 26 29 22 29 C18 29 15 26 15 22 C15 17 18 14 22 14 Z",
+        frontD:
+          "M20 6 C11 6 6 12 6 20 C6 28 11 33 18 33 C21 33 24 32 26 30 C25 39 21 45 14 47 L12 47 L12 53 L17 53 C28 51 34 40 34 23 C34 12 29 6 20 6 Z M20 12 C24 12 26 15 26 20 C26 24 24 27 20 27 C16 27 13 24 13 20 C13 15 16 12 20 12 Z"
+      }
+    ];
+
     candlesContainer.innerHTML = "";
-    for (let i = 0; i < count; i += 1) {
+    numeralShapes.forEach((item, i) => {
       const candle = document.createElement("div");
-      candle.className = "candle";
-      candle.innerHTML = '<span class="flame"></span><span class="smoke"></span>';
+      candle.className = "candle candle--num";
+      candle.setAttribute("aria-label", `Nến số ${item.digit}`);
+      candle.style.setProperty("--arc-y", `${item.arcY}px`);
+      candle.style.setProperty("--arc-z", `${item.arcZ}px`);
+      candle.style.setProperty("--wick-x", item.wickX);
+      candle.style.setProperty("--flicker-speed", `${(1.15 + i * 0.24).toFixed(2)}s`);
+      candle.style.setProperty("--flicker-delay", `${(-0.35 * i).toFixed(2)}s`);
+      candle.style.setProperty("--halo-speed", `${(0.8 + i * 0.2).toFixed(2)}s`);
+
+      const gradId = `waxGrad-${i}`;
+      candle.innerHTML =
+        `<svg class="candle-num-svg" viewBox="0 0 42 58" aria-hidden="true">` +
+        `<defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">` +
+        `<stop offset="0%" stop-color="#fff8dc"/><stop offset="45%" stop-color="#f2c968"/><stop offset="100%" stop-color="#c68628"/>` +
+        `</linearGradient></defs>` +
+        `<path d="${item.depthD}" fill="#7c191d" stroke="#1e1b18" stroke-width="1.3" stroke-linejoin="round"/>` +
+        `<path d="${item.frontD}" fill="url(#${gradId})" stroke="#1e1b18" stroke-width="1.4" stroke-linejoin="round"/>` +
+        `</svg>` +
+        `<div class="candle-flame-anchor">` +
+        `<span class="candle-wick"></span>` +
+        `<span class="flame-halo"></span>` +
+        `<span class="flame"><span class="flame-core"></span></span>` +
+        `<span class="flame-spark"></span>` +
+        `<span class="smoke"></span>` +
+        `</div>`;
       candlesContainer.appendChild(candle);
-    }
+    });
   }
 
   function blowCandles() {
     if (candlesOut) return;
     candlesOut = true;
+    cakeWrapper.classList.add("is-blown");
     candlesContainer.querySelectorAll(".candle").forEach((c) => c.classList.add("is-out"));
     cakeHint.textContent = "Điều ước đã được ghi nhận tại tòa soạn ✨ Chúc mừng sinh nhật!";
     blowCandlesBtn.hidden = true;
@@ -234,15 +281,35 @@
     launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 80);
     launchBurst(window.innerWidth * 0.25, window.innerHeight * 0.3, 45);
     launchBurst(window.innerWidth * 0.75, window.innerHeight * 0.3, 45);
-    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "Diệu Hiền") + " thành Hiền thực!");
+    showToast("🎂 Nến đã tắt! Chúc mọi điều ước của " + (cfg.recipientName || "Diệu Hiền") + " thành hiện thực!");
   }
 
   function relightCandles() {
     candlesOut = false;
+    cakeWrapper.classList.remove("is-blown");
     candlesContainer.querySelectorAll(".candle").forEach((c) => c.classList.remove("is-out"));
     cakeHint.textContent = "Nhắm mắt lại, ước một điều thật đẹp rồi bấm thổi nến nhé!";
     blowCandlesBtn.hidden = false;
     relightBtn.hidden = true;
+  }
+
+  // Interactive 3D tilt on cake arena
+  if (cakeArena && cakeWrapper) {
+    const resetTilt = () => {
+      cakeWrapper.style.setProperty("--cake-rx", "0deg");
+      cakeWrapper.style.setProperty("--cake-ry", "0deg");
+    };
+    cakeArena.addEventListener("pointermove", (e) => {
+      const rect = cakeArena.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      const rx = (-ny * 9).toFixed(2);
+      const ry = (nx * 14).toFixed(2);
+      cakeWrapper.style.setProperty("--cake-rx", `${rx}deg`);
+      cakeWrapper.style.setProperty("--cake-ry", `${ry}deg`);
+    });
+    cakeArena.addEventListener("pointerleave", resetTilt);
+    cakeArena.addEventListener("pointercancel", resetTilt);
   }
 
   // Typewriter letter
@@ -490,6 +557,17 @@
     "linear-gradient(145deg, #d98268, #ab543b)"
   ];
 
+  function popBalloon(b) {
+    const rect = b.getBoundingClientRect();
+    launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+    b.remove();
+    const wishes = cfg.randomWishes || [];
+    if (wishes.length) {
+      const pick = wishes[Math.floor(Math.random() * wishes.length)];
+      showToast(`${pick.emoji} ${pick.text}`);
+    }
+  }
+
   function spawnBalloon() {
     if (celebrationStage.hidden) return;
     const b = document.createElement("div");
@@ -500,21 +578,34 @@
     b.style.animationDuration = `${duration}s`;
     b.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
 
-    b.addEventListener("click", (e) => {
-      const rect = b.getBoundingClientRect();
-      launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
-      b.remove();
-      const wishes = cfg.randomWishes || [];
-      if (wishes.length) {
-        const pick = wishes[Math.floor(Math.random() * wishes.length)];
-        showToast(`${pick.emoji} ${pick.text}`);
-      }
-      e.stopPropagation();
-    });
-
     balloonLayer.appendChild(b);
     setTimeout(() => b.remove(), duration * 1000 + 200);
   }
+
+  // Allow popping visible balloons on tap/click without ever blocking buttons or inputs
+  document.addEventListener("click", (e) => {
+    if (celebrationStage.hidden) return;
+    if (
+      e.target.closest(
+        "button, a, input, textarea, label, .memory-card, #cake-wrapper, #memory-modal"
+      )
+    ) {
+      return;
+    }
+    const balloons = balloonLayer.querySelectorAll(".balloon");
+    for (let i = balloons.length - 1; i >= 0; i -= 1) {
+      const rect = balloons[i].getBoundingClientRect();
+      if (
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom
+      ) {
+        popBalloon(balloons[i]);
+        break;
+      }
+    }
+  });
 
   function startBalloons() {
     if (balloonInterval) return;
