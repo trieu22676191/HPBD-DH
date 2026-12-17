@@ -53,8 +53,8 @@ function doPost(e) {
 
   try {
     var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
-    var name = String(body.name || "").trim().slice(0, 50);
-    var message = String(body.message || "").trim().slice(0, 300);
+    var name = String(body.name || "").trim();
+    var message = String(body.message || "").trim();
     var date =
       String(body.date || "").trim() ||
       Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "dd/MM/yyyy • HH:mm");
